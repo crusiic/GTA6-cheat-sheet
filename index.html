@@ -1666,8 +1666,9 @@ footer.sources li { margin: 0 0 8px; color: var(--muted); }
 
     function loadMarks(key, known) {
       try {
+        if (typeof localStorage === "undefined") return {};
         const raw = localStorage.getItem(key);
-        if (!raw) return {};
+        if (raw == null || raw === "") return {};
         return normalizeIdMap(JSON.parse(raw), known);
       } catch (err) {
         return {};
@@ -1676,8 +1677,9 @@ footer.sources li { margin: 0 0 8px; color: var(--muted); }
 
     function normalizeIdMap(parsed, known) {
       const out = {};
-      if (!parsed) return out;
-      const add = (id) => { if (known.has(id)) out[id] = true; };
+      try {
+      if (parsed == null) return out;
+      const add = (id) => { if (id && known.has(String(id))) out[String(id)] = true; };
       if (Array.isArray(parsed)) {
         parsed.forEach(add);
         return out;
@@ -1698,13 +1700,26 @@ footer.sources li { margin: 0 0 8px; color: var(--muted); }
       }
       Object.keys(parsed).forEach((id) => { if (parsed[id]) add(id); });
       return out;
+      } catch (err) {
+        return {};
+      }
     }
 
     function saveCheats() {
-      localStorage.setItem(CHEAT_KEY, JSON.stringify(state.unlocked));
+      try {
+        if (typeof localStorage === "undefined") return;
+        localStorage.setItem(CHEAT_KEY, JSON.stringify(state.unlocked));
+      } catch (err) {
+        setMessage("Could not save cheat marks in this browser.", true);
+      }
     }
     function saveChallenges() {
-      localStorage.setItem(CHALLENGE_KEY, JSON.stringify(state.challengesDone));
+      try {
+        if (typeof localStorage === "undefined") return;
+        localStorage.setItem(CHALLENGE_KEY, JSON.stringify(state.challengesDone));
+      } catch (err) {
+        setMessage("Could not save challenge marks in this browser.", true);
+      }
     }
 
     function currentView() { return ui[ui.tab]; }
@@ -1720,10 +1735,10 @@ footer.sources li { margin: 0 0 8px; color: var(--muted); }
 
     function escapeHtml(value) {
       return String(value)
-        .replace(/&/g, "&")
-        .replace(/</g, "<")
-        .replace(/>/g, ">")
-        .replace(/"/g, """);
+        .replace(/&/g, "\x26amp;")
+        .replace(/</g, "\x26lt;")
+        .replace(/>/g, "\x26gt;")
+        .replace(/"/g, "\x26quot;");
     }
 
     function inputCell(cheat) {
@@ -1832,6 +1847,7 @@ footer.sources li { margin: 0 0 8px; color: var(--muted); }
 
     function render() {
       const y = window.scrollY;
+      try {
       const view = currentView();
       const isCheats = isCheatTab();
       const doneCount = isCheats
@@ -1861,6 +1877,9 @@ footer.sources li { margin: 0 0 8px; color: var(--muted); }
       root.innerHTML = sections;
       document.getElementById("empty-msg").hidden = sections.length > 0;
       window.scrollTo(0, y);
+      } catch (err) {
+        try { setMessage("Something went wrong while drawing the list. Your marks were not changed.", true); } catch (ignored) {}
+      }
     }
 
     function passesFilters(id, isOn, parts, view) {
@@ -2107,7 +2126,7 @@ footer.sources li { margin: 0 0 8px; color: var(--muted); }
       setMessage("Cleared " + label + ".");
     });
 
-    render();
+    try { render(); } catch (err) {}
   </script>
 </body>
 </html>
