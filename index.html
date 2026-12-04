@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GTA 6 Cheat Tracker</title>
+  <meta name="description" content="Personal Grand Theft Auto VI cheat and challenge tracker, with unlock requirements, D-pad inputs, and sourced tips.">
+  <style>
+:root {
+  --bg: #08080d;
+  --bg-elev: #12121a;
+  --bg-row: #17171f;
+  --bg-row-on: #1c1a16;
+  --ink: #f6f1e8;
+  --muted: #b8b1a6;
+  --faint: #8a847b;
+  --pink: #ff4fa3;
+  --teal: #3ee0c8;
+  --gold: #e8c36a;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --font-display: "Arial Narrow", "Franklin Gothic Medium", Impact, "Helvetica Neue", sans-serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "SF Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  background:
+    radial-gradient(1100px 560px at 8% -8%, rgba(255, 79, 163, 0.2), transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, rgba(62, 224, 200, 0.14), transparent 50%),
+    radial-gradient(800px 420px at 70% 100%, rgba(232, 195, 106, 0.08), transparent 45%),
+    var(--bg);
+}
+.skip { position: absolute; left: -999px; top: 0; background: var(--gold); color: #111; padding: 8px 12px; z-index: 20; }
+.skip:focus { left: 12px; top: 12px; }
+.wrap { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+header.hero { padding: 48px 0 20px; }
+.eyebrow { margin: 0 0 10px; color: var(--teal); font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
+h1 {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 8vw, 5rem);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 0.9;
+  text-transform: uppercase;
+  background: linear-gradient(120deg, #ff7ad9 0%, #ffd18a 48%, #5ef0d8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.lede { margin: 0; max-width: 44rem; color: var(--muted); font-size: 1.05rem; }
+h2 { margin: 0 0 10px; font-family: var(--font-display); font-size: 1.45rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.panel {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin: 0 0 20px;
+}
+.how ol { margin: 10px 0 0; padding: 0 0 0 1.2rem; }
+.how li { margin: 0 0 8px; }
+.note { margin: 16px 0 0; padding: 12px 14px; border-left: 3px solid var(--teal); background: rgba(62, 224, 200, 0.07); color: var(--muted); font-size: 0.95rem; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.tabs button {
+  appearance: none;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elev);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 12px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  min-height: 44px;
+}
+.tabs button[aria-selected="true"] { background: var(--gold); color: #14110c; border-color: var(--gold); font-weight: 800; }
+.toolbar { position: sticky; top: 0; z-index: 5; margin: 0 0 20px; padding: 16px 0 14px; background: linear-gradient(180deg, rgba(8,8,13,0.96), rgba(8,8,13,0.88) 70%, transparent); backdrop-filter: blur(10px); }
+.progress { margin: 0 0 12px; font-family: var(--font-display); font-size: clamp(1.4rem, 4vw, 2rem); letter-spacing: 0.03em; text-transform: uppercase; }
+.progress b { color: var(--gold); font-weight: 800; }
+.hint { margin: 0 0 14px; color: var(--faint); font-size: 0.92rem; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters button, .btn, .tips-toggle {
+  appearance: none;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elev);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 10px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  min-height: 44px;
+}
+.filters button[aria-pressed="true"], .tips-toggle[aria-pressed="true"] { background: var(--gold); color: #14110c; border-color: var(--gold); font-weight: 700; }
+.filters button:focus-visible, .btn:focus-visible, .tabs button:focus-visible, .switch:focus-visible, summary:focus-visible, input:focus-visible, .tips-toggle:focus-visible, .jump:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+.btn:hover, .filters button:hover, .tabs button:hover, .tips-toggle:hover { border-color: var(--pink); }
+.search { flex: 1 1 220px; min-width: min(100%, 220px); }
+.search input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elev);
+  color: var(--ink);
+  font: inherit;
+  padding: 10px 14px;
+  border-radius: 999px;
+}
+.search input::placeholder { color: var(--faint); }
+.msg { min-height: 1.3em; margin: 10px 0 0; color: var(--teal); font-size: 0.92rem; }
+.msg.error { color: #ff8a96; }
+details.category {
+  margin: 0 0 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(18, 18, 26, 0.72);
+  overflow: hidden;
+}
+details.category summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 16px 18px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+details.category summary::-webkit-details-marker { display: none; }
+details.category summary::after { content: "▾"; color: var(--pink); margin-left: auto; }
+details.category:not([open]) summary::after { content: "▸"; }
+.cat-count { color: var(--gold); font-size: 0.95rem; letter-spacing: 0.04em; }
+.cat-note { margin: 0 18px 12px; color: var(--muted); font-size: 0.92rem; }
+.table-wrap { overflow-x: auto; padding: 0 8px 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+th, td { text-align: left; vertical-align: top; padding: 12px 10px; border-bottom: 1px solid var(--line); }
+th { color: var(--faint); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; }
+tr.unlocked, tr.done { background: var(--bg-row-on); }
+tr.highlight { outline: 2px solid var(--teal); outline-offset: -2px; }
+td.cheat-name, td.challenge-name { font-weight: 700; color: var(--ink); }
+tr.unlocked td.cheat-name, tr.done td.challenge-name { color: var(--gold); }
+.code { font-family: var(--font-mono); font-size: 0.84rem; color: var(--teal); }
+.input-note { display: block; margin-top: 4px; color: var(--muted); font-size: 0.85rem; }
+a, button.jump { color: var(--pink); background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-align: left; text-decoration: underline; }
+a:hover, button.jump:hover { color: var(--teal); }
+.switch {
+  appearance: none;
+  border: 1px solid var(--line-strong);
+  background: #0e0e14;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  min-width: 7.2rem;
+  min-height: 40px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.switch[aria-checked="true"] { background: rgba(232, 195, 106, 0.16); border-color: var(--gold); color: var(--gold); }
+.badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border: 1px solid var(--teal);
+  border-radius: 999px;
+  color: var(--teal);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+.tips { margin-top: 6px; }
+.tips summary { cursor: pointer; color: var(--teal); font-size: 0.88rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; list-style: none; }
+.tips summary::-webkit-details-marker { display: none; }
+.tips ul { margin: 8px 0 0; padding: 0 0 0 1.1rem; color: var(--muted); font-size: 0.92rem; }
+.tips li { margin: 0 0 8px; }
+.tips .conflict { color: #ffd18a; }
+.empty { margin: 0 0 24px; color: var(--muted); }
+footer.sources { padding: 12px 0 56px; }
+footer.sources ul { margin: 10px 0 0; padding: 0; list-style: none; }
+footer.sources li { margin: 0 0 8px; color: var(--muted); }
+.gathered { margin: 18px 0 0; color: var(--faint); font-size: 0.92rem; }
+@media (max-width: 820px) {
+  .wrap { width: min(100%, calc(100% - 20px)); }
+  header.hero { padding-top: 28px; }
+  thead { display: none; }
+  table, tbody, tr, td { display: block; width: 100%; }
+  .table-wrap { padding: 0 12px 14px; }
+  tr {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2px 12px;
+    margin: 0 0 12px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg-row);
+  }
+  tr.unlocked, tr.done { background: var(--bg-row-on); }
+  th, td { border: 0; padding: 6px 0; }
+  td[data-label="Status"] { grid-column: 1; grid-row: 1; }
+  td[data-label="Cheat"], td[data-label="Challenge"] { grid-column: 2; grid-row: 1; align-self: center; padding-top: 10px; }
+  td[data-label="Effect"], td[data-label="Unlock"], td[data-label="Input"], td[data-label="Source"], td[data-label="Requirement/Description"], td[data-label="Reward"], td[data-label="Tips"] {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 7.2rem 1fr;
+    gap: 8px;
+  }
+  td[data-label="Effect"]::before, td[data-label="Unlock"]::before, td[data-label="Input"]::before, td[data-label="Source"]::before, td[data-label="Requirement/Description"]::before, td[data-label="Reward"]::before, td[data-label="Tips"]::before {
+    content: attr(data-label);
+    color: var(--faint);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding-top: 3px;
+  }
+  td[data-label="Tips"] .tips { margin-top: 0; }
+}
+
+  </style>
+</head>
+<body>
+  <a class="skip" href="#tracker">Skip to tracker</a>
+  <div class="wrap">
+    <header class="hero">
+      <p class="eyebrow">Personal unlock checklist</p>
+      <h1>GTA 6 Cheat Tracker</h1>
+      <p class="lede">All 61 known cheats and all 80 in-game challenges, with unlock requirements, D-pad inputs, and sourced tips for the grindy ones.</p>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Tracker sections">
+      <button type="button" role="tab" id="tab-cheats" aria-selected="true" aria-controls="tracker">Cheats</button>
+      <button type="button" role="tab" id="tab-challenges" aria-selected="false" aria-controls="tracker">Challenges</button>
+    </div>
+
+    <section class="panel how" id="about-cheats" aria-labelledby="how-heading">
+      <h2 id="how-heading">How cheats work</h2>
+      <p>Cheats are for PlayStation 5 and Xbox Series X|S. The D-pad sequences are the same on both; only the shoulder buttons differ. There is no PC release in the guides checked for this list.</p>
+      <ol>
+        <li><strong>Finish the story first.</strong> After the credits, a Cheats section appears under Progress. Codes will not activate before that, even if you already know them.</li>
+        <li><strong>Complete each cheat's challenge.</strong> The Cheats menu shows the requirement for every locked code, then replaces it with the input once you finish it. Progress you made before the ending still counts.</li>
+        <li><strong>Enter the code from the phone.</strong> In free roam, press Up on the D-pad to open the phone. On the home screen, hold L1 and R1 together (LB and RB on Xbox), then enter the sequence on the D-pad.</li>
+        <li><strong>Save before you activate one.</strong> Using a cheat disables saving, trophies, and achievements for the rest of that session.</li>
+      </ol>
+      <p class="note"><strong>About this list.</strong> Cheat data was compiled December 3, 2026, America/Denver. The Challenges tab and tips were added the same day. Rockstar has not published an official cheat or challenge list. A few requirements still disagree across outlets; those rows say so. Inputs follow GamesRadar+ and GameSpot. Tips are only included where a guide or wiki page was actually checked; this is not a complete methods list. A search of Reddit for specific farm routes did not turn up usable post-release threads in this pass.</p>
+    </section>
+
+    <section class="panel how" id="about-challenges" hidden aria-labelledby="challenges-heading">
+      <h2 id="challenges-heading">How challenges work</h2>
+      <p>Grand Theft Auto VI has 80 challenges in eight categories of ten: Combat, Criminal, Exploration, Fitness, Shopping, Sports, Survival, and Vehicle, in that order. PowerPyx and GamesRadar+ both list all 80. GamesRadar+ labels the seventh category Survivalist. Some IGN-based writeups also call Shopping High Roller.</p>
+      <ol>
+        <li><strong>They are open from the start.</strong> PowerPyx says every challenge is available from the beginning and can be done in any order, including after the story.</li>
+        <li><strong>Track them in the Progress menu.</strong> GamesRadar+ says open the Index with the touchpad or menu button, move to Progress with R1/RB, then open Challenges. A finished challenge gets a tick.</li>
+        <li><strong>Category cheats unlock at 5 and 10.</strong> Completing five challenges in a category unlocks one vehicle-spawn cheat; completing all ten unlocks another. Completing all 80 unlocks the Hauners P-996 Lazer. Those links are in the Reward column.</li>
+        <li><strong>You do not need every challenge for 100%.</strong> PowerPyx and GamesRadar+ say any 50 unlock the One Last Thing trophy, and 70 of 80 are required for 100% completion, so ten can be skipped.</li>
+      </ol>
+      <p class="note"><strong>About this list.</strong> The 80 challenges were cross-checked from GamesRadar+ (November 22, 2026) and PowerPyx (November 18, 2026). Wording follows those guides, with disagreements noted on the row, including Throttled (2 miles vs 2 minutes) and Strength Regime vs Muscle Regime. Individual challenges do not have unique item rewards beyond the category cheats and the all-80 Lazer.</p>
+    </section>
+
+    <section class="toolbar" id="tracker">
+      <p class="progress" id="progress-text">0 of 61 unlocked</p>
+      <p class="hint">Marks start incomplete and are saved in this browser. Cheat marks and challenge marks are stored separately, so one will not wipe the other. Use Export to back up both or move them to another device.</p>
+      <div class="controls">
+        <div class="filters" role="group" aria-label="Filter by status">
+          <button type="button" id="filter-all" aria-pressed="true">All <span id="count-all">61</span></button>
+          <button type="button" id="filter-on" aria-pressed="false"><span id="filter-on-label">Unlocked <span id="count-on">0</span></span></button>
+          <button type="button" id="filter-off" aria-pressed="false"><span id="filter-off-label">Locked <span id="count-off">61</span></span></button>
+        </div>
+        <button type="button" class="tips-toggle" id="tips-only" aria-pressed="false">Has tips</button>
+        <label class="search">
+          <span class="visually-hidden" style="position:absolute;left:-9999px">Search</span>
+          <input id="search" type="search" placeholder="Search name, requirement, input, or challenge" autocomplete="off" spellcheck="false">
+        </label>
+        <button type="button" class="btn" id="export-btn">Export</button>
+        <button type="button" class="btn" id="import-btn">Import</button>
+        <button type="button" class="btn" id="clear-btn">Clear marks</button>
+        <input id="import-file" type="file" accept="application/json,.json" hidden>
+      </div>
+      <p class="msg" id="status-msg" role="status" aria-live="polite"></p>
+    </section>
+
+    <div id="categories"></div>
+    <p class="empty" id="empty-msg" hidden>No items match this filter.</p>
+
+    <footer class="sources panel" id="sources">
+      <h2>Sources</h2>
+      <p>Cheat sources and the in-game Cheats menu order follow the earlier compilation from GamesRadar+, GameSpot, PC Gamer, Polygon, VGC, and IGN. Challenge names and order follow GamesRadar+ and PowerPyx. Tips are attributed on each row. A search of Reddit for farm routes did not yield usable post-release threads here, so this tips list is incomplete.</p>
+      <ul>
+        <li><a href="https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/">GamesRadar+</a> — GTA 6 cheats, November 27, 2026</li>
+        <li><a href="https://www.gamesradar.com/games/grand-theft-auto/all-gta-6-challenges/">GamesRadar+</a> — All GTA 6 Challenges, November 22, 2026</li>
+        <li><a href="https://www.gamespot.com/articles/all-gta-6-cheats-and-how-to-unlock-them/">GameSpot</a> — All GTA 6 Cheats And How To Unlock Them, November 27, 2026</li>
+        <li><a href="https://www.gamespot.com/articles/gta-6-romance-relationships/">GameSpot</a> — Romance guide (hold-hands controls), November 18, 2026</li>
+        <li><a href="https://www.powerpyx.com/gta-6-all-challenges-guide/">PowerPyx</a> — All Challenges Guide, November 18, 2026</li>
+        <li><a href="https://www.powerpyx.com/gta-6-all-stunt-jump-locations/">PowerPyx</a> — All Stunt Jump Locations, November 23, 2026</li>
+        <li><a href="https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/">PowerPyx</a> — Shooting Range Gold Medal Challenges, November 18, 2026</li>
+        <li><a href="https://www.pcgamer.com/games/grand-theft-auto/gta-6-cheats-list/">PC Gamer</a> — GTA 6 cheats, November 30, 2026</li>
+        <li><a href="https://www.polygon.com/gta-6-cheat-codes-list-unlock/">Polygon</a> — All Cheat Codes in GTA 6, November 21, 2026</li>
+        <li><a href="https://www.videogameschronicle.com/guide/gta-6-cheats-how-to-unlock/">VGC</a> — GTA 6 cheats, December 3, 2026</li>
+        <li><a href="https://gamerant.com/gta-6-how-get-explosives-frag-flash-grenade-molotov-sticky-bombs/">Game Rant</a> — How to Get Explosives in GTA 6, November 26, 2026</li>
+        <li><a href="https://game8.co/games/GTA-6/archives/642548">Game8</a> — How to Get Molotovs, December 3, 2026</li>
+        <li><a href="https://thegameswiki.com/gta6/wiki/molotov-cocktail">The Games Wiki</a> — Molotov Cocktail crate locations, November 28, 2026</li>
+        <li><a href="https://www.theclick.gg/gta-6-how-to-work-out/">The Click</a> — How to Work Out, November 24, 2026</li>
+        <li><a href="https://gta.wiki/w/Gyms_in_GTA_VI">GTA Wiki</a> — Gyms in Grand Theft Auto VI</li>
+      </ul>
+      <p class="gathered">Data gathered and updated December 3, 2026, America/Denver.</p>
+    </footer>
+  </div>
+  <script>
+    const CHEAT_CATEGORIES = [
+  {
+    "id": "player",
+    "name": "Player",
+    "cheats": [
+      {
+        "id": "money-250000",
+        "name": "$250,000",
+        "effect": "Instantly gives you $250,000.",
+        "input": "Up, Right, Down, Left, Up, Left, Down, Right",
+        "unlock": "Complete the main story. Polygon instead says make $250,000 from fenced goods.",
+        "sourceLabel": "GameSpot",
+        "sourceUrl": "https://www.gamespot.com/articles/all-gta-6-cheats-and-how-to-unlock-them/"
+      },
+      {
+        "id": "drunk",
+        "name": "Drunk",
+        "effect": "Instantly makes you and your partner drunk.",
+        "input": "Up, Left, Right, Up, Up, Left, Right, Up, Left, Right",
+        "unlock": "Spend $2,500 on alcohol.",
+        "sourceLabel": "GameSpot",
+        "sourceUrl": "https://www.gamespot.com/articles/all-gta-6-cheats-and-how-to-unlock-them/"
+      },
+      {
+        "id": "raise-heat-level",
+        "name": "Raise Heat Level",
+        "effect": "Raises your level of heat across the map.",
+        "input": "Left, Down, Right, Down, Up, Down, Up",
+        "unlock": "Lose a 3-star Wanted Level 25 times.",
+        "sourceLabel": "GameSpot",
+        "sourceUrl": "https://www.gamespot.com/articles/all-gta-6-cheats-and-how-to-unlock-them/"
+      },
+      {
+        "id": "raise-wanted-level",
+        "name": "Raise Wanted Level",
+        "effect": "Raises your Wanted Level.",
+        "input": "Left, Down, Right, Down, Up, Right, Up",
+        "unlock": "Lose a 3-star Wanted Level 50 times.",
+        "sourceLabel": "GameSpot",
+        "sourceUrl": "https://www.gamespot.com/articles/all-gta-6-cheats-and-how-to-unlock-them/"
+      },
+      {
+        "id": "unlimited-focus",
+        "name": "Unlimited Focus",
+        "effect": "Focus never runs out.",
+        "input": "Down, Up, Up, Down, Up, Down, Up, Down, Up, Right",
+        "unlock": "Complete the main story.",
+        "sourceLabel": "GameSpot",
+        "sourceUrl": "https://www.gamespot.com/articles/all-gta-6-cheats-and-how-to-unlock-them/"
+      },
+      {
+        "id": "no-fall-damage",
+        "name": "No Fall Damage",
+        "effect": "You are immune to fall damage.",
+        "input": "Down, Up, Up, Up, Up, Up, Up, Up, Down",
+        "unlock": "Survive a freefall from 40 feet 20 times.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "parachute",
+        "name": "Parachute",
+        "effect": "Adds a parachute to your loadout.",
+        "input": "Right, Up, Left, Up, Right, Up, Left, Up, Right",
+        "unlock": "Complete 50 skydives or base jumps from 300 feet or higher.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "body-armor",
+        "name": "Body Armor",
+        "effect": "Adds body armor to your loadout.",
+        "input": "Down, Up, Left, Up, Up, Up, Up, Up, Down, Down",
+        "unlock": "Complete 100 workouts.",
+        "sourceLabel": "GameSpot",
+        "sourceUrl": "https://www.gamespot.com/articles/all-gta-6-cheats-and-how-to-unlock-them/"
+      },
+      {
+        "id": "repair-vehicle",
+        "name": "Repair Vehicle",
+        "effect": "Fully repairs your current vehicle.",
+        "input": "Right, Down, Down, Right, Down, Right, Right, Down",
+        "unlock": "Get 1st place in 10 races at Gellhorn Raceway, Thrillbilly Mud Club, and Boone Speedway.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "unlimited-nitrous",
+        "name": "Unlimited Nitrous",
+        "effect": "Nitrous and fuel never run out on vehicles.",
+        "input": "Right, Down, Down, Right, Down, Right, Right, Left",
+        "unlock": "Complete 50 stunt jumps.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      }
+    ]
+  },
+  {
+    "id": "combat",
+    "name": "Combat",
+    "cheats": [
+      {
+        "id": "max-ammo",
+        "name": "Max Ammo",
+        "effect": "Fills all ammo to maximum.",
+        "input": "Down, Up, Right, Down, Left, Left, Up, Up, Down, Left",
+        "unlock": "Win 25 bronze medals or higher at shooting ranges.",
+        "sourceLabel": "GameSpot",
+        "sourceUrl": "https://www.gamespot.com/articles/all-gta-6-cheats-and-how-to-unlock-them/"
+      },
+      {
+        "id": "infinite-ammo",
+        "name": "Infinite Ammo",
+        "effect": "Ammo never runs out.",
+        "input": "Down, Up, Right, Down, Left, Left, Up, Down, Down, Down",
+        "unlock": "Win 25 silver medals or higher at shooting ranges.",
+        "sourceLabel": "GameSpot",
+        "sourceUrl": "https://www.gamespot.com/articles/all-gta-6-cheats-and-how-to-unlock-them/"
+      },
+      {
+        "id": "no-reload",
+        "name": "No Reload",
+        "effect": "Ammo never runs out, with no need to reload.",
+        "input": "Down, Up, Right, Down, Left, Left, Up, Down, Down, Up",
+        "unlock": "Win 25 gold medals at shooting ranges.",
+        "sourceLabel": "GameSpot",
+        "sourceUrl": "https://www.gamespot.com/articles/all-gta-6-cheats-and-how-to-unlock-them/"
+      },
+      {
+        "id": "all-explosive-weapons",
+        "name": "All Explosive Weapons",
+        "effect": "Adds all explosive weapons to your loadout with full ammo.",
+        "input": "Right, Up, Left, Up, Right, Up, Left, Up, Left",
+        "unlock": "Throw 100 grenades.",
+        "sourceLabel": "GameSpot",
+        "sourceUrl": "https://www.gamespot.com/articles/all-gta-6-cheats-and-how-to-unlock-them/"
+      },
+      {
+        "id": "incendiary-ammo",
+        "name": "Incendiary Ammo",
+        "effect": "All ammo is incendiary.",
+        "input": "Down, Up, Right, Down, Left, Down, Up, Right, Down, Down",
+        "unlock": "Burn 100 enemies with fire damage.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "exploding-bottles",
+        "name": "Exploding Bottles",
+        "effect": "All bottles explode when damaged.",
+        "input": "Down, Up, Left, Left, Right, Down, Down, Up, Left",
+        "unlock": "Throw 100 molotovs.",
+        "sourceLabel": "GameSpot",
+        "sourceUrl": "https://www.gamespot.com/articles/all-gta-6-cheats-and-how-to-unlock-them/"
+      },
+      {
+        "id": "explosive-shotgun",
+        "name": "Explosive Shotgun",
+        "effect": "Adds a Mason & Keen Shortstraw to your loadout that fires explosive shells.",
+        "input": "Down, Up, Right, Down, Left, Down, Up, Right, Down, Left",
+        "unlock": "Hit 100 enemies with explosive damage.",
+        "sourceLabel": "GameSpot",
+        "sourceUrl": "https://www.gamespot.com/articles/all-gta-6-cheats-and-how-to-unlock-them/"
+      },
+      {
+        "id": "hauners-h-at",
+        "name": "Hauners H-AT",
+        "effect": "Adds a Hauners H-AT to your loadout.",
+        "input": "Right, Up, Left, Up, Right, Up, Left, Up, Up",
+        "unlock": "Blow up 100 vehicles.",
+        "sourceLabel": "GameSpot",
+        "sourceUrl": "https://www.gamespot.com/articles/all-gta-6-cheats-and-how-to-unlock-them/"
+      },
+      {
+        "id": "attack-force",
+        "name": "Attack Force",
+        "effect": "Bullets and melee attacks launch targets on impact.",
+        "input": "Down, Up, Left, Left, Right, Down, Down, Up, Down",
+        "inputNote": "GameSpot lists this with one fewer Left.",
+        "unlock": "Complete the main story.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "exploding-balls",
+        "name": "Exploding Balls",
+        "effect": "Sports balls explode on impact.",
+        "input": "Down, Up, Left, Left, Right, Down, Down, Up, Right",
+        "unlock": "Hit 20 enemies with explosive damage.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "vehicle-force",
+        "name": "Vehicle Force",
+        "effect": "Vehicle collisions launch targets.",
+        "input": "Down, Up, Left, Left, Right, Down, Left, Up, Down",
+        "unlock": "Kill 25 enemies with a vehicle. GamesRadar+ and IGN also count civilians.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      }
+    ]
+  },
+  {
+    "id": "vehicles",
+    "name": "Spawn Vehicles",
+    "cheats": [
+      {
+        "id": "interstate-ambulance",
+        "name": "Interstate Ambulance",
+        "effect": "Spawns an Interstate Ambulance.",
+        "input": "Left, Up, Right, Down, Left, Right, Right, Right",
+        "unlock": "Discover the Interstate Ambulance in the Progress menu.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "airboat-09",
+        "name": "Airboat 09",
+        "effect": "Spawns an Airboat 09.",
+        "input": "Left, Up, Right, Down, Left, Down, Up, Right",
+        "unlock": "Complete 5 survival challenges.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "bravado-banshee",
+        "name": "Bravado Banshee",
+        "effect": "Spawns a Bravado Banshee.",
+        "input": "Left, Up, Right, Down, Left, Right, Up, Left",
+        "unlock": "Complete all combat challenges.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "tuff-bmx",
+        "name": "Tuff BMX",
+        "effect": "Spawns a Tuff BMX.",
+        "input": "Left, Up, Right, Down, Left, Left, Up, Right",
+        "unlock": "Complete 5 fitness challenges.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "maibatsu-boomazoom",
+        "name": "Maibatsu Boomazoom",
+        "effect": "Spawns a Maibatsu Boomazoom.",
+        "input": "Left, Up, Right, Down, Left, Left, Up, Left",
+        "unlock": "Complete 5 shopping challenges.",
+        "sourceLabel": "GameSpot",
+        "sourceUrl": "https://www.gamespot.com/articles/all-gta-6-cheats-and-how-to-unlock-them/"
+      },
+      {
+        "id": "nagasaki-carbon-rs",
+        "name": "Nagasaki Carbon RS",
+        "effect": "Spawns a Nagasaki Carbon RS.",
+        "input": "Left, Up, Right, Down, Left, Left, Up, Up",
+        "unlock": "Complete all exploration challenges.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "65-vapid-dominator",
+        "name": "'65 Vapid Dominator",
+        "effect": "Spawns a '65 Vapid Dominator.",
+        "input": "Left, Up, Right, Down, Left, Right, Left, Right",
+        "unlock": "Complete all fitness challenges.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "progen-emerus",
+        "name": "Progen Emerus",
+        "effect": "Spawns a Progen Emerus.",
+        "input": "Left, Up, Right, Down, Left, Right, Up, Right",
+        "unlock": "Complete all vehicle challenges.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "inflatable-flamingo",
+        "name": "Inflatable Flamingo",
+        "effect": "Spawns an inflatable flamingo.",
+        "input": "Left, Up, Right, Down, Left, Down, Up, Down",
+        "unlock": "Destroy 50 cocaine flamingos.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "mtl-pumper",
+        "name": "MTL Pumper",
+        "effect": "Spawns an MTL Pumper.",
+        "input": "Left, Up, Right, Down, Left, Right, Right, Up",
+        "unlock": "Discover the MTL Pumper in the Progress menu.",
+        "sourceLabel": "GameSpot",
+        "sourceUrl": "https://www.gamespot.com/articles/all-gta-6-cheats-and-how-to-unlock-them/"
+      },
+      {
+        "id": "vapid-stanier-g2-taxi",
+        "name": "Vapid Stanier G2 Taxi",
+        "effect": "Spawns a Vapid Stanier G2 Taxi.",
+        "input": "Left, Up, Right, Down, Left, Right, Right, Left",
+        "unlock": "Complete 5 sports challenges.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "hauners-p-996-lazer",
+        "name": "Hauners P-996 Lazer",
+        "effect": "Spawns a Hauners P-996 Lazer.",
+        "input": "Left, Up, Right, Down, Left, Up, Up, Down",
+        "unlock": "Complete all challenges.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "hvy-bulldozer",
+        "name": "HVY Bulldozer",
+        "effect": "Spawns an HVY Bulldozer.",
+        "input": "Left, Up, Right, Down, Left, Right, Right, Down",
+        "unlock": "Discover the HVY Bulldozer in the Progress menu.",
+        "sourceLabel": "GameSpot",
+        "sourceUrl": "https://www.gamespot.com/articles/all-gta-6-cheats-and-how-to-unlock-them/"
+      },
+      {
+        "id": "lapwing-mallard",
+        "name": "Lapwing Mallard",
+        "effect": "Spawns a Lapwing Mallard.",
+        "input": "Left, Up, Right, Down, Left, Up, Up, Up",
+        "unlock": "Complete 5 vehicle challenges.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "brimstone-golfer",
+        "name": "Brimstone Golfer",
+        "effect": "Spawns a Brimstone Golfer.",
+        "input": "Left, Up, Right, Down, Left, Right, Up, Down",
+        "unlock": "Complete all sports challenges.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "hauners-rhino-tank",
+        "name": "Hauners Rhino Tank",
+        "effect": "Spawns a Hauners Rhino Tank.",
+        "input": "Left, Up, Right, Down, Left, Right, Left, Up",
+        "unlock": "Complete all survival challenges.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "maibatsu-sanchez",
+        "name": "Maibatsu Sanchez",
+        "effect": "Spawns a Maibatsu Sanchez.",
+        "input": "Left, Up, Right, Down, Left, Left, Right, Up",
+        "unlock": "Complete 5 criminal challenges.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "nagasaki-sea-sparrow",
+        "name": "Nagasaki Sea Sparrow",
+        "effect": "Spawns a Nagasaki Sea Sparrow.",
+        "input": "Left, Up, Right, Down, Left, Up, Up, Right",
+        "unlock": "Complete 5 exploration challenges.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "speeder-700-gt",
+        "name": "Speeder 700 GT",
+        "effect": "Spawns a Speeder 700 GT.",
+        "input": "Left, Up, Right, Down, Left, Down, Up, Up",
+        "unlock": "Complete 5 combat challenges.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "truffade-thrax",
+        "name": "Truffade Thrax",
+        "effect": "Spawns a Truffade Thrax.",
+        "input": "Left, Up, Right, Down, Left, Right, Up, Up",
+        "unlock": "Complete all shopping challenges.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "western-zombie-bobber",
+        "name": "Western Zombie Bobber",
+        "effect": "Spawns a Western Zombie Bobber.",
+        "input": "Left, Up, Right, Down, Left, Left, Up, Down",
+        "unlock": "Complete all criminal challenges.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      }
+    ]
+  },
+  {
+    "id": "environment",
+    "name": "Environment",
+    "cheats": [
+      {
+        "id": "move-time-forward",
+        "name": "Move Time Forward",
+        "effect": "Moves the time of day forward.",
+        "input": "Down, Right, Up, Down, Right, Up, Up",
+        "unlock": "Find 10 collectible watches.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "pause-time-of-day",
+        "name": "Pause Time of Day",
+        "effect": "Pauses the current time of day.",
+        "input": "Down, Right, Up, Down, Right, Up, Left",
+        "unlock": "Find 20 collectible watches.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "cycle-weather",
+        "name": "Cycle Weather",
+        "effect": "Adjusts the weather conditions.",
+        "input": "Down, Right, Up, Down, Right, Up, Right",
+        "unlock": "Sources disagree: GamesRadar+ and Polygon say reveal the entire map; GameSpot, VGC, and IGN say complete the main story.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      }
+    ]
+  },
+  {
+    "id": "filters",
+    "name": "Screen Filters",
+    "cheats": [
+      {
+        "id": "golden-hour",
+        "name": "Golden Hour",
+        "effect": "Applies a golden filter with a widescreen aspect ratio.",
+        "input": "Down, Down, Up, Right, Right, Up, Left, Left, Up, Up",
+        "unlock": "Spend 4 hours holding hands.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "powdered-sugar",
+        "name": "Powdered Sugar",
+        "effect": "Turns the world white with sparkling highlights.",
+        "input": "Down, Down, Up, Right, Right, Up, Left, Left, Up, Right",
+        "unlock": "Scan all space debris with WAiNK.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "pinhole",
+        "name": "Pinhole",
+        "effect": "Applies a pinhole camera filter.",
+        "input": "Down, Down, Up, Right, Right, Up, Left, Left, Up, Down",
+        "unlock": "Clear 25 gang operations with your partner.",
+        "sourceLabel": "GameSpot",
+        "sourceUrl": "https://www.gamespot.com/articles/all-gta-6-cheats-and-how-to-unlock-them/"
+      },
+      {
+        "id": "neon-jungle",
+        "name": "Neon Jungle",
+        "effect": "Applies neon highlights to the world.",
+        "input": "Down, Down, Up, Right, Right, Up, Left, Left, Up, Left",
+        "unlock": "Discover all 16 Girlypop vehicles.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "yesteryear",
+        "name": "Yesteryear",
+        "effect": "Applies a black and white CRT TV filter.",
+        "input": "Down, Down, Up, Right, Right, Up, Left, Left, Right, Up",
+        "unlock": "Discover the Ridgway. Some sources spell this Ridgeway.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "cataclysm",
+        "name": "Cataclysm",
+        "effect": "Fills the world with murky smoke.",
+        "input": "Down, Down, Up, Right, Right, Up, Left, Left, Right, Right",
+        "unlock": "Discover Martha's Vamos in the Progress menu.",
+        "sourceLabel": "GameSpot",
+        "sourceUrl": "https://www.gamespot.com/articles/all-gta-6-cheats-and-how-to-unlock-them/"
+      },
+      {
+        "id": "videotape",
+        "name": "Videotape",
+        "effect": "Applies a videotape-style filter.",
+        "input": "Down, Down, Up, Right, Right, Up, Left, Left, Right, Down",
+        "unlock": "Complete 50 activities with your partner.",
+        "sourceLabel": "GameSpot",
+        "sourceUrl": "https://www.gamespot.com/articles/all-gta-6-cheats-and-how-to-unlock-them/"
+      },
+      {
+        "id": "dark-mirror",
+        "name": "Dark Mirror",
+        "effect": "Flips the world upside down and turns it black.",
+        "input": "Down, Down, Up, Right, Right, Up, Left, Left, Right, Left",
+        "unlock": "Make $500,000 selling vehicles.",
+        "sourceLabel": "GameSpot",
+        "sourceUrl": "https://www.gamespot.com/articles/all-gta-6-cheats-and-how-to-unlock-them/"
+      },
+      {
+        "id": "migraine",
+        "name": "Migraine",
+        "effect": "Applies a blurred, distorted filter.",
+        "input": "Down, Down, Up, Right, Right, Up, Left, Left, Down, Up",
+        "unlock": "Survive 6 minutes with a 6-star Wanted Level.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "dollhouse",
+        "name": "Dollhouse",
+        "effect": "Applies a vivid filter with a narrow aspect ratio.",
+        "input": "Down, Down, Up, Right, Right, Up, Left, Left, Down, Right",
+        "unlock": "Spend 8 hours with your partner.",
+        "sourceLabel": "GameSpot",
+        "sourceUrl": "https://www.gamespot.com/articles/all-gta-6-cheats-and-how-to-unlock-them/"
+      },
+      {
+        "id": "bubblegum",
+        "name": "Bubblegum",
+        "effect": "Turns the world purple and yellow with sparkling highlights.",
+        "input": "Down, Down, Up, Right, Right, Up, Left, Left, Down, Down",
+        "unlock": "Find all 24 collectible cards for the Vice City Flamingos.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "fast-forward",
+        "name": "Fast Forward",
+        "effect": "Applies a motion blur and accelerates cloud movements.",
+        "input": "Down, Down, Up, Right, Right, Up, Left, Left, Down, Left",
+        "unlock": "Complete 50 meditations.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "fisheye",
+        "name": "Fisheye",
+        "effect": "Applies a fisheye filter.",
+        "input": "Down, Down, Up, Right, Right, Up, Left, Left, Left, Up",
+        "unlock": "Catch 100 fish.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "faded-glory",
+        "name": "Faded Glory",
+        "effect": "Applies a color CRT TV filter.",
+        "input": "Down, Down, Up, Right, Right, Up, Left, Left, Left, Right",
+        "unlock": "Rob 50 stores with your partner.",
+        "sourceLabel": "GameSpot",
+        "sourceUrl": "https://www.gamespot.com/articles/all-gta-6-cheats-and-how-to-unlock-them/"
+      },
+      {
+        "id": "pixel-art",
+        "name": "Pixel Art",
+        "effect": "Applies a pixelated filter.",
+        "input": "Down, Down, Up, Right, Right, Up, Left, Left, Left, Down",
+        "unlock": "Make $250,000 selling collectibles.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      },
+      {
+        "id": "hellscape",
+        "name": "Hellscape",
+        "effect": "Turns the world red and orange with a heat haze.",
+        "input": "Down, Down, Up, Right, Right, Up, Left, Left, Left, Left",
+        "unlock": "Steal 100 cop vehicles.",
+        "sourceLabel": "GamesRadar+",
+        "sourceUrl": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cheats/"
+      }
+    ]
+  }
+];
+    const CHALLENGE_CATEGORIES = [
+  {
+    "id": "combat",
+    "name": "Combat",
+    "rewards": {
+      "five": "Speeder 700 GT",
+      "all": "Bravado Banshee"
+    },
+    "challenges": [
+      {
+        "id": "speed-kills",
+        "name": "Speed Kills",
+        "requirement": "Kill 3 enemies in under 30 seconds."
+      },
+      {
+        "id": "melee-combat",
+        "name": "Melee Combat",
+        "requirement": "Kill or knock out 5 enemies in a row using melee weapons without dying."
+      },
+      {
+        "id": "explosive-combat",
+        "name": "Explosive Combat",
+        "requirement": "Kill or injure 3 enemies with a single explosive."
+      },
+      {
+        "id": "headshots",
+        "name": "Headshots",
+        "requirement": "Kill 4 enemies with headshots in a single use of Combat Focus."
+      },
+      {
+        "id": "drive-bys",
+        "name": "Drive-Bys",
+        "requirement": "Drive-by kill 5 enemies in under 1 minute without exiting your vehicle."
+      },
+      {
+        "id": "stealth-sniping",
+        "name": "Stealth Sniping",
+        "requirement": "Kill 7 unalerted enemies using a scoped sniper rifle without dying or being arrested."
+      },
+      {
+        "id": "incendiary",
+        "name": "Incendiary",
+        "requirement": "Kill or injure 5 enemies with fire damage in under 15 seconds."
+      },
+      {
+        "id": "revolver-headshots",
+        "name": "Revolver Headshots",
+        "requirement": "Kill 6 enemies with headshots using a revolver without reloading or switching weapons."
+      },
+      {
+        "id": "long-range-sniping",
+        "name": "Long-Range Sniping",
+        "requirement": "Kill 3 enemies in under 10 seconds with a scoped sniper rifle from 300 feet."
+      },
+      {
+        "id": "high-explosive",
+        "name": "High Explosive",
+        "requirement": "Kill or injure 8 enemies with explosives in under 20 seconds without taking damage."
+      }
+    ]
+  },
+  {
+    "id": "criminal",
+    "name": "Criminal",
+    "rewards": {
+      "five": "Maibatsu Sanchez",
+      "all": "Western Zombie Bobber"
+    },
+    "challenges": [
+      {
+        "id": "mugging",
+        "name": "Mugging",
+        "requirement": "Rob 5 pedestrians."
+      },
+      {
+        "id": "stick-ups",
+        "name": "Stick Ups",
+        "requirement": "Rob 3 stores in a day without dying or being arrested."
+      },
+      {
+        "id": "carjacking",
+        "name": "Carjacking",
+        "requirement": "Carjack 3 vehicles and take them to a Pay 'n' Spray in a day without dying or being arrested. GamesRadar+ writes this name as Car Jacking."
+      },
+      {
+        "id": "mugging-spree",
+        "name": "Mugging Spree",
+        "requirement": "Steal $500 in cash from pedestrians in a day without dying or being arrested."
+      },
+      {
+        "id": "cop-car-theft",
+        "name": "Cop Car Theft",
+        "requirement": "Maintain a wanted level for 5 minutes in a stolen law enforcement motor vehicle."
+      },
+      {
+        "id": "cop-weapon-theft",
+        "name": "Cop Weapon Theft",
+        "requirement": "Steal a weapon from the trunk of 5 different law enforcement vehicles without dying or being arrested."
+      },
+      {
+        "id": "stick-up-spree",
+        "name": "Stick Up Spree",
+        "requirement": "Rob 2 stores in all 5 counties in under 20 minutes without dying or being arrested."
+      },
+      {
+        "id": "cop-tow",
+        "name": "Cop Tow",
+        "requirement": "Tow an occupied law enforcement vehicle for 1 mile without stopping."
+      },
+      {
+        "id": "carjacking-spree",
+        "name": "Carjacking Spree",
+        "requirement": "Register or respray a stolen vehicle from 10 different manufacturers at a Pay 'n' Spray in under 30 minutes without dying or being arrested."
+      },
+      {
+        "id": "carjacking-pro",
+        "name": "Carjacking Pro",
+        "requirement": "Earn $100,000 from selling stolen vehicles to any fence or Pay 'n' Spray in a day without dying or being arrested."
+      }
+    ]
+  },
+  {
+    "id": "exploration",
+    "name": "Exploration",
+    "rewards": {
+      "five": "Nagasaki Sea Sparrow",
+      "all": "Nagasaki Carbon RS"
+    },
+    "challenges": [
+      {
+        "id": "waink-locations",
+        "name": "WAiNK Locations",
+        "requirement": "Scan any 4 landmarks, curiosities, or sculptures with WAiNK."
+      },
+      {
+        "id": "skyscrapers",
+        "name": "Skyscrapers",
+        "requirement": "Climb to the highest point of the 5 tallest skyscrapers in Vice-Dale County."
+      },
+      {
+        "id": "collectible-cards",
+        "name": "Collectible Cards",
+        "requirement": "Find 3 collectible cards in all 5 counties."
+      },
+      {
+        "id": "encyclopedia",
+        "name": "Encyclopedia",
+        "requirement": "Discover 100 animals, vehicles, and weapons."
+      },
+      {
+        "id": "underwater-discoveries",
+        "name": "Underwater Discoveries",
+        "requirement": "Locate and explore any 25 unusual sights on the ocean floor."
+      },
+      {
+        "id": "rail-tour",
+        "name": "Rail Tour",
+        "requirement": "Take a 1 mile train ride in each of the 5 counties in a day without skipping."
+      },
+      {
+        "id": "underwater-treasures",
+        "name": "Underwater Treasures",
+        "requirement": "Find 85 underwater treasures."
+      },
+      {
+        "id": "black-hole-wrecks",
+        "name": "Black Hole Wrecks",
+        "requirement": "Find all 11 black hole wrecks."
+      },
+      {
+        "id": "road-trip",
+        "name": "Road Trip",
+        "requirement": "Drive to every city and town in Leonida in a day without exiting your vehicle except to refuel."
+      },
+      {
+        "id": "helipad-flyovers",
+        "name": "Helipad Flyovers",
+        "requirement": "Perform a 100 foot or lower flyover of all 41 Vice City and Vice Beach helipads in under 10 minutes."
+      }
+    ]
+  },
+  {
+    "id": "fitness",
+    "name": "Fitness",
+    "rewards": {
+      "five": "Tuff BMX",
+      "all": "'65 Vapid Dominator"
+    },
+    "challenges": [
+      {
+        "id": "gym-member",
+        "name": "Gym Member",
+        "requirement": "Become a member at any gym."
+      },
+      {
+        "id": "foot-travel",
+        "name": "Foot Travel",
+        "requirement": "Travel 5 miles on foot in a day."
+      },
+      {
+        "id": "pro-cyclist",
+        "name": "Pro Cyclist",
+        "requirement": "Cycle 15 miles in a day."
+      },
+      {
+        "id": "pro-swimmer",
+        "name": "Pro Swimmer",
+        "requirement": "Swim 3 miles in a day."
+      },
+      {
+        "id": "balanced-workout",
+        "name": "Balanced Workout",
+        "requirement": "Complete a workout on each type of gym equipment in a day."
+      },
+      {
+        "id": "strength-regime",
+        "name": "Strength Regime",
+        "requirement": "Maintain Strength Level 4 with Jason and Lucia simultaneously for 5 consecutive days. GamesRadar+ names this Muscle Regime and says Muscle Level 4."
+      },
+      {
+        "id": "cardio-regime",
+        "name": "Cardio Regime",
+        "requirement": "Maintain Cardio Level 4 with Jason and Lucia simultaneously for 5 consecutive days."
+      },
+      {
+        "id": "waning-sands-run",
+        "name": "Waning Sands Run",
+        "requirement": "Travel from the gate of The Tip pier to Waning Sands on foot in under 13 minutes without taking damage. GamesRadar+ omits the without-taking-damage clause."
+      },
+      {
+        "id": "tequesta-swim",
+        "name": "Tequesta Swim",
+        "requirement": "Swim from Tequesta Retreat to Starfish Island in under 15 minutes."
+      },
+      {
+        "id": "southwind-cycle",
+        "name": "Southwind Cycle",
+        "requirement": "Ride a bicycle from Williams Guest House in Grayson to Chicky's Tiki Bar in Southwind without falling off in under 22 minutes."
+      }
+    ]
+  },
+  {
+    "id": "shopping",
+    "name": "Shopping",
+    "rewards": {
+      "five": "Maibatsu Boomazoom",
+      "all": "Truffade Thrax"
+    },
+    "challenges": [
+      {
+        "id": "vehicle-modder",
+        "name": "Vehicle Modder",
+        "requirement": "Make 5 modifications to your vehicle using a mod shop."
+      },
+      {
+        "id": "grocery-shopper",
+        "name": "Grocery Shopper",
+        "requirement": "Spend over $250 at convenience stores or liquor stores in a day."
+      },
+      {
+        "id": "well-armed",
+        "name": "Well Armed",
+        "requirement": "Buy 3 sidearms and 3 longarms from Ammu-Nation."
+      },
+      {
+        "id": "well-groomed",
+        "name": "Well Groomed",
+        "requirement": "Spend over $1,000 at barbershops, hairdressers, or salons."
+      },
+      {
+        "id": "stylishly-armed",
+        "name": "Stylishly Armed",
+        "requirement": "Buy cosmetic upgrades for 5 sidearms and 5 longarms at Ammu-Nation."
+      },
+      {
+        "id": "well-dressed",
+        "name": "Well Dressed",
+        "requirement": "Spend over $5,000 on clothing."
+      },
+      {
+        "id": "custom-ride",
+        "name": "Custom Ride",
+        "requirement": "Spend over $20,000 on a single mod shop visit."
+      },
+      {
+        "id": "heavily-armed",
+        "name": "Heavily Armed",
+        "requirement": "Spend over $50,000 on weapons and weapon accessories at Ammu-Nation. PowerPyx shortens this to spend over $50,000 at Ammu-Nations."
+      },
+      {
+        "id": "serious-modder",
+        "name": "Serious Modder",
+        "requirement": "Spend over $125,000 at mod shops."
+      },
+      {
+        "id": "nest-egg",
+        "name": "Nest Egg",
+        "requirement": "Bank $1,500,000 in your BuckMe checking account."
+      }
+    ]
+  },
+  {
+    "id": "sports",
+    "name": "Sports",
+    "rewards": {
+      "five": "Vapid Stanier G2 Taxi",
+      "all": "Brimstone Golfer"
+    },
+    "challenges": [
+      {
+        "id": "basketball-rookie",
+        "name": "Basketball Rookie",
+        "requirement": "Score a basketball shot at 3 different hoops in a day."
+      },
+      {
+        "id": "golf-rookie",
+        "name": "Golf Rookie",
+        "requirement": "Play 18 holes at either King Gator or Frontier Adventure Golf in under 30 minutes, finishing with a score of 3 under par or less."
+      },
+      {
+        "id": "basketball-streak",
+        "name": "Basketball Streak",
+        "requirement": "Score 10 basketball shots in a row in under 2 minutes."
+      },
+      {
+        "id": "pool-streak",
+        "name": "Pool Streak",
+        "requirement": "Win a game of pool at 3 different locations in a day without losing or quitting."
+      },
+      {
+        "id": "basketball-tour",
+        "name": "Basketball Tour",
+        "requirement": "Score a basketball shot in every county."
+      },
+      {
+        "id": "golf-pro",
+        "name": "Golf Pro",
+        "requirement": "Play 18 holes at both King Gator and Frontier Adventure Golf in a day, finishing with a par score or less."
+      },
+      {
+        "id": "triple-bank",
+        "name": "Triple Bank",
+        "requirement": "Bank the cue ball off 3 rails before potting a shot."
+      },
+      {
+        "id": "basketball-pro",
+        "name": "Basketball Pro",
+        "requirement": "Score a basketball shot at all 100 hoops in Leonida."
+      },
+      {
+        "id": "eight-ball-break",
+        "name": "8-Ball Break",
+        "requirement": "Win a game of pool by sinking the 8-ball on the break."
+      },
+      {
+        "id": "double-hole-in-one",
+        "name": "Double Hole in One",
+        "requirement": "Get a hole in one twice in a row in a single game, at either King Gator or Frontier Adventure Golf."
+      }
+    ]
+  },
+  {
+    "id": "survival",
+    "name": "Survival",
+    "note": "GamesRadar+ lists this category as Survivalist.",
+    "rewards": {
+      "five": "Airboat 09",
+      "all": "Hauners Rhino Tank"
+    },
+    "challenges": [
+      {
+        "id": "alligator-kills",
+        "name": "Alligator Kills",
+        "requirement": "Kill 3 wild alligators."
+      },
+      {
+        "id": "big-fish",
+        "name": "Big Fish",
+        "requirement": "Catch a fish weighing 20 pounds or more."
+      },
+      {
+        "id": "marksman",
+        "name": "Marksman",
+        "requirement": "Earn a medal at both shooting ranges in a day."
+      },
+      {
+        "id": "catch-of-the-day",
+        "name": "Catch of the Day",
+        "requirement": "Catch 3 fish using each type of lure in a day."
+      },
+      {
+        "id": "zoologist",
+        "name": "Zoologist",
+        "requirement": "Study 20 different animal species."
+      },
+      {
+        "id": "angler",
+        "name": "Angler",
+        "requirement": "Catch 4 different species of fish in under 6 minutes."
+      },
+      {
+        "id": "pro-marksman",
+        "name": "Pro Marksman",
+        "requirement": "Earn a gold medal in the Master challenge for 3 different shooting range events in a row without failing or quitting."
+      },
+      {
+        "id": "hunting-spree",
+        "name": "Hunting Spree",
+        "requirement": "Kill a boar, a rattlesnake, and a panther in under 15 minutes without taking damage from enemies or animals."
+      },
+      {
+        "id": "pro-angler",
+        "name": "Pro Angler",
+        "requirement": "Catch every species of fish."
+      },
+      {
+        "id": "legendary-hunter",
+        "name": "Legendary Hunter",
+        "requirement": "Kill all 8 unique animals."
+      }
+    ]
+  },
+  {
+    "id": "vehicle",
+    "name": "Vehicle",
+    "rewards": {
+      "five": "Lapwing Mallard",
+      "all": "Progen Emerus"
+    },
+    "challenges": [
+      {
+        "id": "vehicle-discovery",
+        "name": "Vehicle Discovery",
+        "requirement": "Examine or discover 6 different vehicles."
+      },
+      {
+        "id": "wheelie",
+        "name": "Wheelie",
+        "requirement": "Perform a wheelie for 0.25 miles."
+      },
+      {
+        "id": "winning-streak",
+        "name": "Winning Streak",
+        "requirement": "Get 1st place in any 3 races using a muscle car, a sports car, and a supercar."
+      },
+      {
+        "id": "throttled",
+        "name": "Throttled",
+        "requirement": "Sources disagree: GamesRadar+ says maintain a speed of over 100 mph in a motor vehicle for 2 miles. PowerPyx says for 2 minutes."
+      },
+      {
+        "id": "drawbridge-jump",
+        "name": "Drawbridge Jump",
+        "requirement": "Jump a vehicle more than 100 feet over a drawbridge 3 times without exiting the vehicle."
+      },
+      {
+        "id": "top-speed",
+        "name": "Top Speed",
+        "requirement": "Hit a speed of 175 mph in a car, truck, or on a motorcycle."
+      },
+      {
+        "id": "train-landing",
+        "name": "Train Landing",
+        "requirement": "Touch down a flying airplane on a moving train without destroying the aircraft."
+      },
+      {
+        "id": "oceanarium-jump",
+        "name": "Oceanarium Jump",
+        "requirement": "Jump out of an aircraft from a height of 0.5 miles or more, and parachute into the Vice City Oceanarium orca tank or dolphin tank without dying."
+      },
+      {
+        "id": "rally-winner",
+        "name": "Rally Winner",
+        "requirement": "Get 3 consecutive 1st place wins in a single day at Thrillbilly Mud Club, Gellhorn International Raceway, and Boone Speedway without quitting or restarting."
+      },
+      {
+        "id": "train-jump",
+        "name": "Train Jump",
+        "requirement": "Jump a motorcycle 75 feet or more and land on a moving train twice in 20 minutes."
+      }
+    ]
+  }
+];
+    const TIPS = {
+  "exploding-bottles": [
+    {
+      "text": "Molotovs come from world pickups, not the Ammu-Nation explosives counter. Game Rant says gun shops sell Frag Grenades and Sticky Bombs under Weapons & Mods, then Ammo & Equipment, then Explosives, and that some gang hideouts have Molotovs instead.",
+      "sourceLabel": "Game Rant",
+      "sourceUrl": "https://gamerant.com/gta-6-how-get-explosives-frag-flash-grenade-molotov-sticky-bombs/",
+      "conflict": false
+    },
+    {
+      "text": "Game8 says you can get Molotovs from Explosives Boxes around the map, especially at Illegal Operations, but the boxes can spawn random explosives, so a Molotov is not guaranteed. It also pins a Molotov box inside a train carriage near the free Chapter 2 garage in Port Gellhorn.",
+      "sourceLabel": "Game8",
+      "sourceUrl": "https://game8.co/games/GTA-6/archives/642548",
+      "conflict": true
+    },
+    {
+      "text": "The Games Wiki lists dedicated red Molotov crates at five Illegal Operations: Fishing Shacks (around the bar after the first group of enemies), Manatee Motel (western room), Nova Auto Junkyard (table in the small room you enter), Stash House (kitchen counter, left of the weapon case), and Industrial Weed Grow (top walkway, to the right as you leave the office). Walk up and press L1/LB to fill your supply. That dedicated-crate list conflicts with Game8's note that explosive boxes can be random.",
+      "sourceLabel": "The Games Wiki",
+      "sourceUrl": "https://thegameswiki.com/gta6/wiki/molotov-cocktail",
+      "conflict": true
+    }
+  ],
+  "incendiary-ammo": [
+    {
+      "text": "Burning 100 enemies needs a reliable fire source. Use the same Molotov crate and Explosives Box routes as Exploding Bottles; Game Rant says some gang hideouts have Molotovs, while gun shops sell other explosives.",
+      "sourceLabel": "Game Rant",
+      "sourceUrl": "https://gamerant.com/gta-6-how-get-explosives-frag-flash-grenade-molotov-sticky-bombs/",
+      "conflict": false
+    }
+  ],
+  "incendiary": [
+    {
+      "text": "This 15-second fire challenge is easier if you already have Molotovs. Game8 and The Games Wiki both point to Illegal Operation crates and boxes; see the conflict on the Exploding Bottles cheat about random boxes versus dedicated Molotov crates.",
+      "sourceLabel": "Game8",
+      "sourceUrl": "https://game8.co/games/GTA-6/archives/642548",
+      "conflict": true
+    }
+  ],
+  "all-explosive-weapons": [
+    {
+      "text": "Buy Frag Grenades at Ammu-Nation instead of hoping for world drops. Open the map, use the gun symbol to find a shop, talk to the clerk, then go to Weapons & Mods, Ammo & Equipment, and Explosives. Game Rant says most shops sell Frag Grenades and Sticky Bombs there. Robbery operations also have white boxes that usually hold those two explosives.",
+      "sourceLabel": "Game Rant",
+      "sourceUrl": "https://gamerant.com/gta-6-how-get-explosives-frag-flash-grenade-molotov-sticky-bombs/",
+      "conflict": false
+    }
+  ],
+  "explosive-combat": [
+    {
+      "text": "A single grenade can cover this if three enemies are grouped. Buy Frag Grenades at Ammu-Nation under Weapons & Mods, then Ammo & Equipment, then Explosives, per Game Rant.",
+      "sourceLabel": "Game Rant",
+      "sourceUrl": "https://gamerant.com/gta-6-how-get-explosives-frag-flash-grenade-molotov-sticky-bombs/",
+      "conflict": false
+    }
+  ],
+  "high-explosive": [
+    {
+      "text": "You will need several explosives in a short window and cannot take damage. Game Rant says Frag Grenades and Sticky Bombs are sold at Ammu-Nation and also appear in white boxes at robbery operations.",
+      "sourceLabel": "Game Rant",
+      "sourceUrl": "https://gamerant.com/gta-6-how-get-explosives-frag-flash-grenade-molotov-sticky-bombs/",
+      "conflict": false
+    }
+  ],
+  "golden-hour": [
+    {
+      "text": "Hold hands with R2 on PS5 or RT on Xbox whenever Jason and Lucia are near each other. GameSpot lists this as the standard hold-hands control, and the four-hour total is what unlocks the cheat.",
+      "sourceLabel": "GameSpot",
+      "sourceUrl": "https://www.gamespot.com/articles/gta-6-romance-relationships/",
+      "conflict": false
+    }
+  ],
+  "body-armor": [
+    {
+      "text": "You do not need a paid membership to start counting workouts. The Click says Jason has a free gym on the waterside deck of his house: press Triangle/Y at a station, follow the L2/R2 or LT/RT prompts, and keep going until Workout Complete appears, then recover. A protein shake after a finished session cuts recovery time by 50 percent, according to an in-game tip it quotes, then rest in bed. You lose that house at the finale; Muscle Sands is a later free public gym. Once shared activities unlock, training together saves a second trip. Indoor commercial gyms, per the GTA Wiki, need a membership from the attendant; outdoor and home gyms are free.",
+      "sourceLabel": "The Click",
+      "sourceUrl": "https://www.theclick.gg/gta-6-how-to-work-out/",
+      "conflict": false
+    },
+    {
+      "text": "The GTA Wiki confirms indoor gyms require a membership purchased from the attendant at reception, while outdoor gyms and safehouse equipment can be used free.",
+      "sourceLabel": "GTA Wiki",
+      "sourceUrl": "https://gta.wiki/w/Gyms_in_GTA_VI",
+      "conflict": false
+    }
+  ],
+  "gym-member": [
+    {
+      "text": "Indoor gyms require a membership bought from the attendant at the reception desk. Outdoor gyms and home equipment are free and do not count as becoming a member, so visit a commercial gym for this one.",
+      "sourceLabel": "GTA Wiki",
+      "sourceUrl": "https://gta.wiki/w/Gyms_in_GTA_VI",
+      "conflict": false
+    }
+  ],
+  "balanced-workout": [
+    {
+      "text": "Use every type of gym equipment in one in-game day. The Click notes that paid fitness centres have more machines, including cardio equipment, which makes it easier to cover every type than Jason's home deck alone.",
+      "sourceLabel": "The Click",
+      "sourceUrl": "https://www.theclick.gg/gta-6-how-to-work-out/",
+      "conflict": false
+    }
+  ],
+  "strength-regime": [
+    {
+      "text": "Keep Strength (GamesRadar+ says Muscle) at level 4 on both characters for five days in a row. The Click says the Fitness app on the phone shows workout windows, and missing them can let a high level slip. Finish a session until Workout Complete, drink a protein shake to cut recovery time in half, then rest. After shared activities unlock, take both characters to a gym together.",
+      "sourceLabel": "The Click",
+      "sourceUrl": "https://www.theclick.gg/gta-6-how-to-work-out/",
+      "conflict": false
+    }
+  ],
+  "cardio-regime": [
+    {
+      "text": "Same routine as Strength Regime, but watch the Cardio window in the Fitness app. The Click says Cardio comes from running, cycling, swimming, or cardio machines, and that a completed session only counts during the appropriate window, with recovery required afterward.",
+      "sourceLabel": "The Click",
+      "sourceUrl": "https://www.theclick.gg/gta-6-how-to-work-out/",
+      "conflict": false
+    }
+  ],
+  "unlimited-nitrous": [
+    {
+      "text": "PowerPyx lists 130 named Stunt Jump locations. Track them on the map under Exploration (the magnifying glass), then Stunt Spots, then Stunt Jumps: found jumps are purple and completed ones are white. You can also check Progress, then Activities, then Stunts, and press R3 on Stunt Jumps to see progress by region. PowerPyx says performing the jump counts it as completed; the extra challenge on the map icon is not required for that completion tick.",
+      "sourceLabel": "PowerPyx",
+      "sourceUrl": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+      "conflict": false
+    }
+  ],
+  "max-ammo": [
+    {
+      "text": "There are two ranges: Griffin in north-west Vice City and Rodgers Ranch north-east of Port Gellhorn. Talk to the clerk and buy a $5 Waiver Pass to mark the challenges on the map. You can rent the required weapon for $10; PowerPyx says the rented guns are enough for gold. Finishing or quitting a challenge also raises Focus permanently. For Griffin's moving courses, PowerPyx recommends Lucia because she runs faster, and shooting targets quickly rather than slowing down for bullseyes. For Rodgers' point-scoring courses, build a multiplier with body shots before a headshot and do not miss.",
+      "sourceLabel": "PowerPyx",
+      "sourceUrl": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+      "conflict": false
+    }
+  ],
+  "infinite-ammo": [
+    {
+      "text": "Silver and gold at the same two ranges also count toward Max Ammo's bronze-or-better requirement, so work the medal ladder at Griffin and Rodgers Ranch. Buy the $5 Waiver Pass, rent a weapon if needed, and use PowerPyx's Lucia-and-speed approach at Griffin and the body-then-head multiplier approach at Rodgers.",
+      "sourceLabel": "PowerPyx",
+      "sourceUrl": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+      "conflict": false
+    }
+  ],
+  "no-reload": [
+    {
+      "text": "Gold medals are the strictest of the ammo-cheat set. PowerPyx calls the ranges relatively easy, recommends renting weapons for $10, and gives course-by-course notes: at Griffin, play as Lucia and favor speed over bullseyes; at Rodgers, do not miss, and on several courses shoot the body once or twice before the head to build the multiplier.",
+      "sourceLabel": "PowerPyx",
+      "sourceUrl": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+      "conflict": false
+    }
+  ],
+  "marksman": [
+    {
+      "text": "You only need any medal at both ranges in one day. Buy the $5 Waiver Pass at each clerk first. Griffin is in north-west Vice City; Rodgers Ranch is north-east of Port Gellhorn. A single bronze at each range is enough for this challenge.",
+      "sourceLabel": "PowerPyx",
+      "sourceUrl": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+      "conflict": false
+    }
+  ],
+  "pro-marksman": [
+    {
+      "text": "This is gold on the Master difficulty of three different events, in a row, without failing or quitting. PowerPyx maps Master courses at both ranges (for example Griffin's Maze, Compound, and Villa, and several Rodgers courses). Rent the listed weapon for $10, and do not quit if a run goes badly until you are ready to restart the three-in-a-row attempt. PowerPyx writes Mater in its challenge list, which appears to be a typo for Master.",
+      "sourceLabel": "PowerPyx",
+      "sourceUrl": "https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/",
+      "conflict": false
+    }
+  ],
+  "parachute": [
+    {
+      "text": "PowerPyx counts 25 Base Jump locations among the stunt activities, alongside 130 Stunt Jumps. Those base jumps are a straightforward way to work toward 50 skydives or base jumps from 300 feet or higher.",
+      "sourceLabel": "PowerPyx",
+      "sourceUrl": "https://www.powerpyx.com/gta-6-all-stunt-jump-locations/",
+      "conflict": false
+    }
+  ]
+};
+    const CHEAT_KEY = "gta6-cheat-tracker-unlocked";
+    const CHALLENGE_KEY = "gta6-cheat-tracker-challenges-done";
+    const ALL_CHEATS = CHEAT_CATEGORIES.flatMap((category) => category.cheats);
+    const ALL_CHALLENGES = CHALLENGE_CATEGORIES.flatMap((category) => category.challenges.map((challenge) => Object.assign({ categoryId: category.id, categoryName: category.name }, challenge)));
+    const CHEAT_TOTAL = ALL_CHEATS.length;
+    const CHALLENGE_TOTAL = ALL_CHALLENGES.length;
+    const KNOWN_CHEAT_IDS = new Set(ALL_CHEATS.map((item) => item.id));
+    const KNOWN_CHALLENGE_IDS = new Set(ALL_CHALLENGES.map((item) => item.id));
+    const CHEAT_BY_NAME = Object.fromEntries(ALL_CHEATS.map((item) => [item.name, item]));
+    const LAZER = ALL_CHEATS.find((item) => item.id === "hauners-p-996-lazer");
+
+    const ui = {
+      tab: "cheats",
+      cheats: { filter: "all", query: "", hasTipsOnly: false, open: Object.fromEntries(CHEAT_CATEGORIES.map((c) => [c.id, true])) },
+      challenges: { filter: "all", query: "", hasTipsOnly: false, open: Object.fromEntries(CHALLENGE_CATEGORIES.map((c) => [c.id, true])) },
+    };
+
+    const state = {
+      unlocked: loadMarks(CHEAT_KEY, KNOWN_CHEAT_IDS),
+      challengesDone: loadMarks(CHALLENGE_KEY, KNOWN_CHALLENGE_IDS),
+    };
+
+    function loadMarks(key, known) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return {};
+        return normalizeIdMap(JSON.parse(raw), known);
+      } catch (err) {
+        return {};
+      }
+    }
+
+    function normalizeIdMap(parsed, known) {
+      const out = {};
+      if (!parsed) return out;
+      const add = (id) => { if (known.has(id)) out[id] = true; };
+      if (Array.isArray(parsed)) {
+        parsed.forEach(add);
+        return out;
+      }
+      if (typeof parsed !== "object") return out;
+      if (Array.isArray(parsed.unlocked) || (parsed.unlocked && typeof parsed.unlocked === "object")) {
+        const list = Array.isArray(parsed.unlocked) ? parsed.unlocked : Object.keys(parsed.unlocked).filter((id) => parsed.unlocked[id]);
+        list.forEach(add);
+        if (Array.isArray(parsed.challengesDone)) parsed.challengesDone.forEach(add);
+        else if (parsed.challengesDone && typeof parsed.challengesDone === "object") {
+          Object.keys(parsed.challengesDone).forEach((id) => { if (parsed.challengesDone[id]) add(id); });
+        }
+        return out;
+      }
+      if (Array.isArray(parsed.challengesDone) && !parsed.unlocked) {
+        parsed.challengesDone.forEach(add);
+        return out;
+      }
+      Object.keys(parsed).forEach((id) => { if (parsed[id]) add(id); });
+      return out;
+    }
+
+    function saveCheats() {
+      localStorage.setItem(CHEAT_KEY, JSON.stringify(state.unlocked));
+    }
+    function saveChallenges() {
+      localStorage.setItem(CHALLENGE_KEY, JSON.stringify(state.challengesDone));
+    }
+
+    function currentView() { return ui[ui.tab]; }
+    function isCheatTab() { return ui.tab === "cheats"; }
+    function tipsFor(id) { return TIPS[id] || []; }
+    function hasTips(id) { return tipsFor(id).length > 0; }
+
+    function setMessage(text, isError) {
+      const el = document.getElementById("status-msg");
+      el.textContent = text;
+      el.classList.toggle("error", !!isError);
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function inputCell(cheat) {
+      const code = '<span class="code">' + escapeHtml(cheat.input) + "</span>";
+      if (!cheat.inputNote) return code;
+      return code + '<span class="input-note">' + escapeHtml(cheat.inputNote) + "</span>";
+    }
+
+    function matchesQuery(parts, query) {
+      if (!query) return true;
+      return parts.join(" ").toLowerCase().includes(query);
+    }
+
+    function rewardHtml(category) {
+      const five = CHEAT_BY_NAME[category.rewards.five];
+      const all = CHEAT_BY_NAME[category.rewards.all];
+      const fiveBtn = five ? '<button type="button" class="jump" data-jump-cheat="' + escapeHtml(five.id) + '">' + escapeHtml(five.name) + "</button>" : escapeHtml(category.rewards.five);
+      const allBtn = all ? '<button type="button" class="jump" data-jump-cheat="' + escapeHtml(all.id) + '">' + escapeHtml(all.name) + "</button>" : escapeHtml(category.rewards.all);
+      const lazerBtn = LAZER ? '<button type="button" class="jump" data-jump-cheat="' + escapeHtml(LAZER.id) + '">' + escapeHtml(LAZER.name) + "</button>" : "Hauners P-996 Lazer";
+      return "5 completed: " + fiveBtn + " cheat. All 10: " + allBtn + " cheat. All 80 challenges: " + lazerBtn + ".";
+    }
+
+    function challengeLinksFromUnlock(unlock) {
+      const map = [
+        [/all combat challenges/i, "combat"],
+        [/5 combat challenges/i, "combat"],
+        [/all criminal challenges/i, "criminal"],
+        [/5 criminal challenges/i, "criminal"],
+        [/all exploration challenges/i, "exploration"],
+        [/5 exploration challenges/i, "exploration"],
+        [/all fitness challenges/i, "fitness"],
+        [/5 fitness challenges/i, "fitness"],
+        [/all shopping challenges/i, "shopping"],
+        [/5 shopping challenges/i, "shopping"],
+        [/all sports challenges/i, "sports"],
+        [/5 sports challenges/i, "sports"],
+        [/all survival challenges/i, "survival"],
+        [/5 survival challenges/i, "survival"],
+        [/all vehicle challenges/i, "vehicle"],
+        [/5 vehicle challenges/i, "vehicle"],
+        [/complete all challenges/i, "combat"],
+      ];
+      for (let i = 0; i < map.length; i += 1) {
+        const match = unlock.match(map[i][0]);
+        if (match) return { categoryId: map[i][1], text: match[0] };
+      }
+      return null;
+    }
+
+    function unlockHtml(cheat) {
+      const link = challengeLinksFromUnlock(cheat.unlock);
+      if (!link) return escapeHtml(cheat.unlock);
+      const button = '<button type="button" class="jump" data-jump-challenges="' + escapeHtml(link.categoryId) + '">' + escapeHtml(link.text) + "</button>";
+      return escapeHtml(cheat.unlock).replace(escapeHtml(link.text), button);
+    }
+
+    function tipsHtml(id) {
+      const tips = tipsFor(id);
+      if (!tips.length) return "";
+      const items = tips.map((tip) => {
+        const cls = tip.conflict ? ' class="conflict"' : "";
+        return "<li" + cls + ">" + escapeHtml(tip.text) + ' <a href="' + escapeHtml(tip.sourceUrl) + '" rel="noopener noreferrer">' + escapeHtml(tip.sourceLabel) + "</a>.</li>";
+      }).join("");
+      return '<details class="tips"><summary>Tips (' + tips.length + ")</summary><ul>" + items + "</ul></details>";
+    }
+
+    function render() {
+      const y = window.scrollY;
+      const view = currentView();
+      const isCheats = isCheatTab();
+      const doneCount = isCheats
+        ? ALL_CHEATS.filter((item) => state.unlocked[item.id]).length
+        : ALL_CHALLENGES.filter((item) => state.challengesDone[item.id]).length;
+      const total = isCheats ? CHEAT_TOTAL : CHALLENGE_TOTAL;
+      const word = isCheats ? "unlocked" : "done";
+      document.getElementById("progress-text").textContent = doneCount + " of " + total + " " + word;
+      document.getElementById("count-all").textContent = String(total);
+      document.getElementById("count-on").textContent = String(doneCount);
+      document.getElementById("count-off").textContent = String(total - doneCount);
+      document.getElementById("filter-all").setAttribute("aria-pressed", String(view.filter === "all"));
+      document.getElementById("filter-on").setAttribute("aria-pressed", String(view.filter === "on"));
+      document.getElementById("filter-off").setAttribute("aria-pressed", String(view.filter === "off"));
+      document.getElementById("filter-on-label").firstChild.nodeValue = isCheats ? "Unlocked " : "Done ";
+      document.getElementById("filter-off-label").firstChild.nodeValue = isCheats ? "Locked " : "Not done ";
+      document.getElementById("tab-cheats").setAttribute("aria-selected", String(isCheats));
+      document.getElementById("tab-challenges").setAttribute("aria-selected", String(!isCheats));
+      document.getElementById("tips-only").setAttribute("aria-pressed", String(view.hasTipsOnly));
+      document.getElementById("search").value = view.queryRaw || "";
+      document.getElementById("about-cheats").hidden = !isCheats;
+      document.getElementById("about-challenges").hidden = isCheats;
+
+      const root = document.getElementById("categories");
+      const sections = isCheats ? renderCheatSections(view) : renderChallengeSections(view);
+      root.innerHTML = sections;
+      document.getElementById("empty-msg").hidden = sections.length > 0;
+      window.scrollTo(0, y);
+    }
+
+    function passesFilters(id, isOn, parts, view) {
+      if (!matchesQuery(parts, view.query)) return false;
+      if (view.filter === "on" && !isOn) return false;
+      if (view.filter === "off" && isOn) return false;
+      if (view.hasTipsOnly && !hasTips(id)) return false;
+      return true;
+    }
+
+    function renderCheatSections(view) {
+      const html = [];
+      CHEAT_CATEGORIES.forEach((category) => {
+        const rows = category.cheats.filter((cheat) => passesFilters(
+          cheat.id,
+          !!state.unlocked[cheat.id],
+          [cheat.name, cheat.effect, cheat.input, cheat.unlock, cheat.inputNote || ""],
+          view
+        ));
+        if (!rows.length) return;
+        const unlockedInCategory = category.cheats.filter((cheat) => state.unlocked[cheat.id]).length;
+        const open = view.open[category.id] !== false ? " open" : "";
+        const body = rows.map((cheat) => {
+          const on = !!state.unlocked[cheat.id];
+          const badge = hasTips(cheat.id) ? '<span class="badge">Has tips</span>' : "";
+          return (
+            '<tr class="' + (on ? "unlocked" : "locked") + '" data-cheat-row="' + escapeHtml(cheat.id) + '">' +
+              '<td data-label="Status"><button type="button" class="switch" role="switch" data-cheat-id="' + escapeHtml(cheat.id) + '" aria-checked="' + on + '" aria-label="Mark ' + escapeHtml(cheat.name) + ' ' + (on ? "locked" : "unlocked") + '">' + (on ? "Unlocked" : "Locked") + "</button></td>" +
+              '<td data-label="Cheat" class="cheat-name">' + escapeHtml(cheat.name) + badge + "</td>" +
+              '<td data-label="Effect">' + escapeHtml(cheat.effect) + "</td>" +
+              '<td data-label="Unlock">' + unlockHtml(cheat) + "</td>" +
+              '<td data-label="Input">' + inputCell(cheat) + "</td>" +
+              '<td data-label="Source"><a href="' + escapeHtml(cheat.sourceUrl) + '" rel="noopener noreferrer">' + escapeHtml(cheat.sourceLabel) + "</a>" + tipsHtml(cheat.id) + "</td>" +
+            "</tr>"
+          );
+        }).join("");
+        html.push(
+          '<details class="category" data-category="' + escapeHtml(category.id) + '"' + open + ">" +
+            "<summary><span>" + escapeHtml(category.name) + '</span><span class="cat-count">' + unlockedInCategory + " of " + category.cheats.length + " unlocked</span></summary>" +
+            '<div class="table-wrap"><table><thead><tr><th>Status</th><th>Cheat</th><th>Effect</th><th>Unlock</th><th>Input</th><th>Source</th></tr></thead><tbody>' + body + "</tbody></table></div></details>"
+        );
+      });
+      return html.join("");
+    }
+
+    function renderChallengeSections(view) {
+      const html = [];
+      CHALLENGE_CATEGORIES.forEach((category) => {
+        const rows = category.challenges.filter((challenge) => passesFilters(
+          challenge.id,
+          !!state.challengesDone[challenge.id],
+          [challenge.name, challenge.requirement, category.rewards.five, category.rewards.all],
+          view
+        ));
+        if (!rows.length) return;
+        const doneInCategory = category.challenges.filter((challenge) => state.challengesDone[challenge.id]).length;
+        const open = view.open[category.id] !== false ? " open" : "";
+        const note = category.note ? '<p class="cat-note">' + escapeHtml(category.note) + "</p>" : "";
+        const body = rows.map((challenge) => {
+          const on = !!state.challengesDone[challenge.id];
+          const badge = hasTips(challenge.id) ? '<span class="badge">Has tips</span>' : "";
+          return (
+            '<tr class="' + (on ? "done" : "not-done") + '" data-challenge-row="' + escapeHtml(challenge.id) + '">' +
+              '<td data-label="Status"><button type="button" class="switch" role="switch" data-challenge-id="' + escapeHtml(challenge.id) + '" aria-checked="' + on + '" aria-label="Mark ' + escapeHtml(challenge.name) + ' ' + (on ? "not done" : "done") + '">' + (on ? "Done" : "Not done") + "</button></td>" +
+              '<td data-label="Challenge" class="challenge-name">' + escapeHtml(challenge.name) + badge + "</td>" +
+              '<td data-label="Requirement/Description">' + escapeHtml(challenge.requirement) + "</td>" +
+              '<td data-label="Reward">' + rewardHtml(category) + "</td>" +
+              '<td data-label="Source"><a href="https://www.gamesradar.com/games/grand-theft-auto/all-gta-6-challenges/" rel="noopener noreferrer">GamesRadar+</a>' + tipsHtml(challenge.id) + "</td>" +
+            "</tr>"
+          );
+        }).join("");
+        html.push(
+          '<details class="category" data-category="' + escapeHtml(category.id) + '"' + open + ">" +
+            "<summary><span>" + escapeHtml(category.name) + '</span><span class="cat-count">' + doneInCategory + " of " + category.challenges.length + " done</span></summary>" +
+            note +
+            '<div class="table-wrap"><table><thead><tr><th>Status</th><th>Challenge</th><th>Requirement/Description</th><th>Reward</th><th>Source</th></tr></thead><tbody>' + body + "</tbody></table></div></details>"
+        );
+      });
+      return html.join("");
+    }
+
+    function setTab(tab) {
+      ui.tab = tab;
+      render();
+    }
+
+    function jumpToCheat(id) {
+      ui.tab = "cheats";
+      ui.cheats.filter = "all";
+      ui.cheats.hasTipsOnly = false;
+      ui.cheats.query = "";
+      ui.cheats.queryRaw = "";
+      const cheat = ALL_CHEATS.find((item) => item.id === id);
+      if (cheat) {
+        const category = CHEAT_CATEGORIES.find((cat) => cat.cheats.some((item) => item.id === id));
+        if (category) ui.cheats.open[category.id] = true;
+      }
+      render();
+      const row = document.querySelector('[data-cheat-row="' + CSS.escape(id) + '"]');
+      if (row) {
+        row.classList.add("highlight");
+        row.scrollIntoView({ block: "center" });
+      }
+    }
+
+    function jumpToChallenges(categoryId) {
+      ui.tab = "challenges";
+      ui.challenges.filter = "all";
+      ui.challenges.hasTipsOnly = false;
+      ui.challenges.query = "";
+      ui.challenges.queryRaw = "";
+      if (categoryId) ui.challenges.open[categoryId] = true;
+      render();
+      const section = document.querySelector('details[data-category="' + CSS.escape(categoryId) + '"]');
+      if (section) section.scrollIntoView({ block: "start" });
+    }
+
+    document.getElementById("tab-cheats").addEventListener("click", () => setTab("cheats"));
+    document.getElementById("tab-challenges").addEventListener("click", () => setTab("challenges"));
+    document.getElementById("filter-all").addEventListener("click", () => { currentView().filter = "all"; render(); });
+    document.getElementById("filter-on").addEventListener("click", () => { currentView().filter = "on"; render(); });
+    document.getElementById("filter-off").addEventListener("click", () => { currentView().filter = "off"; render(); });
+    document.getElementById("tips-only").addEventListener("click", () => { currentView().hasTipsOnly = !currentView().hasTipsOnly; render(); });
+    document.getElementById("search").addEventListener("input", (event) => {
+      currentView().queryRaw = event.target.value;
+      currentView().query = event.target.value.trim().toLowerCase();
+      render();
+    });
+    document.getElementById("search").addEventListener("keydown", (event) => { if (event.key === "Enter") event.preventDefault(); });
+
+    document.getElementById("categories").addEventListener("click", (event) => {
+      const jumpCheat = event.target.closest("[data-jump-cheat]");
+      if (jumpCheat) {
+        jumpToCheat(jumpCheat.getAttribute("data-jump-cheat"));
+        return;
+      }
+      const jumpChallenges = event.target.closest("[data-jump-challenges]");
+      if (jumpChallenges) {
+        jumpToChallenges(jumpChallenges.getAttribute("data-jump-challenges"));
+        return;
+      }
+      const cheatBtn = event.target.closest("[data-cheat-id]");
+      if (cheatBtn) {
+        const id = cheatBtn.getAttribute("data-cheat-id");
+        if (state.unlocked[id]) delete state.unlocked[id];
+        else state.unlocked[id] = true;
+        saveCheats();
+        render();
+        const next = document.querySelector('[data-cheat-id="' + CSS.escape(id) + '"]');
+        if (next) next.focus();
+        return;
+      }
+      const challengeBtn = event.target.closest("[data-challenge-id]");
+      if (challengeBtn) {
+        const id = challengeBtn.getAttribute("data-challenge-id");
+        if (state.challengesDone[id]) delete state.challengesDone[id];
+        else state.challengesDone[id] = true;
+        saveChallenges();
+        render();
+        const next = document.querySelector('[data-challenge-id="' + CSS.escape(id) + '"]');
+        if (next) next.focus();
+      }
+    });
+
+    document.getElementById("categories").addEventListener("toggle", (event) => {
+      const details = event.target.closest("details[data-category]");
+      if (!details) return;
+      currentView().open[details.getAttribute("data-category")] = details.open;
+    }, true);
+
+    document.getElementById("export-btn").addEventListener("click", () => {
+      const payload = {
+        version: 2,
+        app: "gta6-cheat-tracker",
+        exportedAt: new Date().toISOString(),
+        unlocked: ALL_CHEATS.filter((item) => state.unlocked[item.id]).map((item) => item.id),
+        challengesDone: ALL_CHALLENGES.filter((item) => state.challengesDone[item.id]).map((item) => item.id),
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "gta6-cheat-tracker-marks.json";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      setMessage("Exported " + payload.unlocked.length + " unlocked cheats and " + payload.challengesDone.length + " done challenges.");
+    });
+
+    document.getElementById("import-btn").addEventListener("click", () => document.getElementById("import-file").click());
+    document.getElementById("import-file").addEventListener("change", (event) => {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = "";
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          const hasCheatList = parsed && (Array.isArray(parsed.unlocked) || (parsed.unlocked && typeof parsed.unlocked === "object") || (typeof parsed === "object" && !parsed.challengesDone && !Array.isArray(parsed)));
+          const hasChallengeList = parsed && (Array.isArray(parsed.challengesDone) || (parsed.challengesDone && typeof parsed.challengesDone === "object"));
+          if (hasCheatList || (!hasChallengeList && parsed && typeof parsed === "object")) {
+            state.unlocked = normalizeIdMap(parsed.unlocked ? { unlocked: parsed.unlocked } : parsed, KNOWN_CHEAT_IDS);
+            saveCheats();
+          }
+          if (hasChallengeList) {
+            state.challengesDone = normalizeIdMap({ challengesDone: parsed.challengesDone }, KNOWN_CHALLENGE_IDS);
+            saveChallenges();
+          }
+          render();
+          const cheats = Object.keys(state.unlocked).length;
+          const challenges = Object.keys(state.challengesDone).length;
+          setMessage("Imported " + cheats + " unlocked cheats and " + challenges + " done challenges.");
+        } catch (err) {
+          setMessage("That file could not be read as tracker JSON.", true);
+        }
+      };
+      reader.onerror = () => setMessage("That file could not be read.", true);
+      reader.readAsText(file);
+    });
+
+    document.getElementById("clear-btn").addEventListener("click", () => {
+      const label = isCheatTab() ? "unlocked cheat marks" : "done challenge marks";
+      const count = isCheatTab() ? Object.keys(state.unlocked).length : Object.keys(state.challengesDone).length;
+      if (!count) {
+        setMessage("Nothing to clear on this tab.");
+        return;
+      }
+      if (!confirm("Clear all " + label + " on this device? The other tab's marks will be left alone.")) return;
+      if (isCheatTab()) {
+        state.unlocked = {};
+        saveCheats();
+      } else {
+        state.challengesDone = {};
+        saveChallenges();
+      }
+      render();
+      setMessage("Cleared " + label + ".");
+    });
+
+    render();
+
+  </script>
+</body>
+</html>
