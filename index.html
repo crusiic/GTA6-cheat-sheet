@@ -226,13 +226,13 @@ footer.sources li { margin: 0 0 8px; color: var(--muted); }
   th, td { border: 0; padding: 6px 0; }
   td[data-label="Status"] { grid-column: 1; grid-row: 1; }
   td[data-label="Cheat"], td[data-label="Challenge"] { grid-column: 2; grid-row: 1; align-self: center; padding-top: 10px; }
-  td[data-label="Effect"], td[data-label="Unlock"], td[data-label="Input"], td[data-label="Source"], td[data-label="Requirement/Description"], td[data-label="Reward"], td[data-label="Tips"] {
+  td[data-label="Effect"], td[data-label="Unlock"], td[data-label="Input"], td[data-label="Source"], td[data-label="Requirement/Description"], td[data-label="Tips"] {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: 7.2rem 1fr;
     gap: 8px;
   }
-  td[data-label="Effect"]::before, td[data-label="Unlock"]::before, td[data-label="Input"]::before, td[data-label="Source"]::before, td[data-label="Requirement/Description"]::before, td[data-label="Reward"]::before, td[data-label="Tips"]::before {
+  td[data-label="Effect"]::before, td[data-label="Unlock"]::before, td[data-label="Input"]::before, td[data-label="Source"]::before, td[data-label="Requirement/Description"]::before, td[data-label="Tips"]::before {
     content: attr(data-label);
     color: var(--faint);
     font-size: 11px;
@@ -244,7 +244,72 @@ footer.sources li { margin: 0 0 8px; color: var(--muted); }
   td[data-label="Tips"] .tips { margin-top: 0; }
 }
 
-  </style>
+#rewards { margin: 0 0 20px; }
+.rewards-lead { margin: 0 0 14px; color: var(--muted); font-size: 0.95rem; }
+.rewards-overall, .rewards-cats {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.rewards-overall { margin: 0 0 10px; }
+.reward-card {
+  background: var(--bg-row);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  min-width: 0;
+}
+.reward-card.reached {
+  background: var(--bg-row-on);
+  border-color: rgba(232, 195, 106, 0.45);
+}
+.reward-card h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.reward-kicker {
+  margin: 0 0 4px;
+  color: var(--faint);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.reward-prize { margin: 0; font-weight: 700; color: var(--ink); }
+.reward-line { margin: 0 0 8px; font-size: 0.92rem; color: var(--muted); }
+.reward-line:last-child { margin-bottom: 0; }
+.reward-state {
+  margin: 8px 0 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.reward-card.reached .reward-state { color: var(--gold); }
+@media (max-width: 820px) {
+  .rewards-overall, .rewards-cats { grid-template-columns: 1fr; }
+}
+
+.reward-flag {
+  display: inline;
+  margin: 0 0 0 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--faint);
+  white-space: nowrap;
+}
+.reward-card.reached-partial {
+  border-color: rgba(232, 195, 106, 0.28);
+}
+.reward-flag.is-on { color: var(--gold); }
+
+</style>
 </head>
 <body>
   <a class="skip" href="#tracker">Skip to tracker</a>
@@ -278,10 +343,17 @@ footer.sources li { margin: 0 0 8px; color: var(--muted); }
       <ol>
         <li><strong>They are open from the start.</strong> PowerPyx says every challenge is available from the beginning and can be done in any order, including after the story.</li>
         <li><strong>Track them in the Progress menu.</strong> GamesRadar+ says open the Index with the touchpad or menu button, move to Progress with R1/RB, then open Challenges. A finished challenge gets a tick.</li>
-        <li><strong>Category cheats unlock at 5 and 10.</strong> Completing five challenges in a category unlocks one vehicle-spawn cheat; completing all ten unlocks another. Completing all 80 unlocks the Hauners P-996 Lazer. Those links are in the Reward column.</li>
+        <li><strong>Category cheats unlock at 5 and 10.</strong> Completing five challenges in a category unlocks one vehicle-spawn cheat; completing all ten unlocks another. Completing all 80 unlocks the Hauners P-996 Lazer. The Rewards section below lists each milestone, including the One Last Thing trophy at 50 challenges and 70 of 80 for 100% completion.</li>
         <li><strong>You do not need every challenge for 100%.</strong> PowerPyx and GamesRadar+ say any 50 unlock the One Last Thing trophy, and 70 of 80 are required for 100% completion, so ten can be skipped.</li>
       </ol>
       <p class="note"><strong>About this list.</strong> The 80 challenges were cross-checked from GamesRadar+ (November 22, 2026) and PowerPyx (November 18, 2026). Wording follows those guides, with disagreements noted on the row, including Throttled (2 miles vs 2 minutes) and Strength Regime vs Muscle Regime. Individual challenges do not have unique item rewards beyond the category cheats and the all-80 Lazer.</p>
+    </section>
+
+
+    <section class="panel rewards" id="rewards" hidden aria-labelledby="rewards-heading">
+      <h2 id="rewards-heading">Rewards</h2>
+      <p class="rewards-lead">Rewards come from how many challenges you finish, not from any single challenge. Each card updates from your current Done marks.</p>
+      <div id="rewards-grid"></div>
     </section>
 
     <section class="toolbar" id="tracker">
@@ -1648,10 +1720,10 @@ footer.sources li { margin: 0 0 8px; color: var(--muted); }
 
     function escapeHtml(value) {
       return String(value)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """);
     }
 
     function inputCell(cheat) {
@@ -1665,38 +1737,77 @@ footer.sources li { margin: 0 0 8px; color: var(--muted); }
       return parts.join(" ").toLowerCase().includes(query);
     }
 
-    function rewardHtml(category) {
-      const five = CHEAT_BY_NAME[category.rewards.five];
-      const all = CHEAT_BY_NAME[category.rewards.all];
-      const fiveBtn = five ? '<button type="button" class="jump" data-jump-cheat="' + escapeHtml(five.id) + '">' + escapeHtml(five.name) + "</button>" : escapeHtml(category.rewards.five);
-      const allBtn = all ? '<button type="button" class="jump" data-jump-cheat="' + escapeHtml(all.id) + '">' + escapeHtml(all.name) + "</button>" : escapeHtml(category.rewards.all);
-      const lazerBtn = LAZER ? '<button type="button" class="jump" data-jump-cheat="' + escapeHtml(LAZER.id) + '">' + escapeHtml(LAZER.name) + "</button>" : "Hauners P-996 Lazer";
-      return "5 completed: " + fiveBtn + " cheat. All 10: " + allBtn + " cheat. All 80 challenges: " + lazerBtn + ".";
+    function cheatJumpButton(name) {
+      const cheat = CHEAT_BY_NAME[name];
+      if (cheat) return '<button type="button" class="jump" data-jump-cheat="' + escapeHtml(cheat.id) + '">' + escapeHtml(cheat.name) + "</button>";
+      return escapeHtml(name);
+    }
+
+    function categoryDoneCount(category) {
+      return category.challenges.filter((challenge) => state.challengesDone[challenge.id]).length;
+    }
+
+    function renderRewards() {
+      const section = document.getElementById("rewards");
+      const grid = document.getElementById("rewards-grid");
+      const isCheats = isCheatTab();
+      section.hidden = isCheats;
+      if (isCheats) return;
+      const overallDone = ALL_CHALLENGES.filter((item) => state.challengesDone[item.id]).length;
+      const lazerName = LAZER ? LAZER.name : "Hauners P-996 Lazer";
+      const overall = [
+        { kicker: "50 challenges", prize: "One Last Thing trophy", reached: overallDone >= 50 },
+        { kicker: "70 of 80", prize: "Required for 100% completion", reached: overallDone >= 70 },
+        { kicker: "All 80 challenges", prizeHtml: cheatJumpButton(lazerName), reached: overallDone >= 80 },
+      ].map((item) => {
+        return (
+          '<article class="reward-card' + (item.reached ? " reached" : "") + '">' +
+            '<p class="reward-kicker">' + escapeHtml(item.kicker) + "</p>" +
+            '<p class="reward-prize">' + (item.prizeHtml || escapeHtml(item.prize)) + "</p>" +
+            '<p class="reward-state">' + (item.reached ? "Reached" : "Not reached") + "</p>" +
+          "</article>"
+        );
+      }).join("");
+      const cats = CHALLENGE_CATEGORIES.map((category) => {
+        const done = categoryDoneCount(category);
+        const fiveReached = done >= 5;
+        const tenReached = done >= 10;
+        return (
+          '<article class="reward-card' + (tenReached ? " reached" : (fiveReached ? " reached-partial" : "")) + '" data-reward-category="' + escapeHtml(category.id) + '">' +
+            "<h3>" + escapeHtml(category.name) + ' <span class="cat-count">' + done + " of 10</span></h3>" +
+            '<p class="reward-line">5 completed: ' + cheatJumpButton(category.rewards.five) +
+              ' <span class="reward-flag' + (fiveReached ? ' is-on' : '') + '">' + (fiveReached ? "Reached" : "Not reached") + "</span></p>" +
+            '<p class="reward-line">All 10: ' + cheatJumpButton(category.rewards.all) +
+              ' <span class="reward-flag' + (tenReached ? ' is-on' : '') + '">' + (tenReached ? "Reached" : "Not reached") + "</span></p>" +
+          "</article>"
+        );
+      }).join("");
+      grid.innerHTML = '<div class="rewards-overall" id="rewards-overall">' + overall + "</div>" +
+        '<div class="rewards-cats" id="rewards-cats">' + cats + "</div>";
     }
 
     function challengeLinksFromUnlock(unlock) {
       const map = [
-        [/all combat challenges/i, "combat"],
-        [/5 combat challenges/i, "combat"],
-        [/all criminal challenges/i, "criminal"],
-        [/5 criminal challenges/i, "criminal"],
-        [/all exploration challenges/i, "exploration"],
-        [/5 exploration challenges/i, "exploration"],
-        [/all fitness challenges/i, "fitness"],
-        [/5 fitness challenges/i, "fitness"],
-        [/all shopping challenges/i, "shopping"],
-        [/5 shopping challenges/i, "shopping"],
-        [/all sports challenges/i, "sports"],
-        [/5 sports challenges/i, "sports"],
-        [/all survival challenges/i, "survival"],
-        [/5 survival challenges/i, "survival"],
-        [/all vehicle challenges/i, "vehicle"],
-        [/5 vehicle challenges/i, "vehicle"],
-        [/complete all challenges/i, "combat"],
+        [/5 combat challenges/i, "combat", 5],
+        [/all combat challenges/i, "combat", 10],
+        [/5 criminal challenges/i, "criminal", 5],
+        [/all criminal challenges/i, "criminal", 10],
+        [/5 exploration challenges/i, "exploration", 5],
+        [/all exploration challenges/i, "exploration", 10],
+        [/5 fitness challenges/i, "fitness", 5],
+        [/all fitness challenges/i, "fitness", 10],
+        [/5 shopping challenges/i, "shopping", 5],
+        [/all shopping challenges/i, "shopping", 10],
+        [/5 sports challenges/i, "sports", 5],
+        [/all sports challenges/i, "sports", 10],
+        [/5 survival challenges/i, "survival", 5],
+        [/all survival challenges/i, "survival", 10],
+        [/5 vehicle challenges/i, "vehicle", 5],
+        [/all vehicle challenges/i, "vehicle", 10],
+        [/complete all challenges/i, "combat", 80],
       ];
       for (let i = 0; i < map.length; i += 1) {
-        const match = unlock.match(map[i][0]);
-        if (match) return { categoryId: map[i][1], text: match[0] };
+        if (map[i][0].test(unlock)) return map[i];
       }
       return null;
     }
@@ -1704,8 +1815,9 @@ footer.sources li { margin: 0 0 8px; color: var(--muted); }
     function unlockHtml(cheat) {
       const link = challengeLinksFromUnlock(cheat.unlock);
       if (!link) return escapeHtml(cheat.unlock);
-      const button = '<button type="button" class="jump" data-jump-challenges="' + escapeHtml(link.categoryId) + '">' + escapeHtml(link.text) + "</button>";
-      return escapeHtml(cheat.unlock).replace(escapeHtml(link.text), button);
+      const label = link[2] === 80 ? "all 80 challenges" : (link[2] === 10 ? "all " + link[1] + " challenges" : "5 " + link[1] + " challenges");
+      const button = '<button type="button" class="jump" data-jump-challenges="' + escapeHtml(link[1]) + '">' + label + "</button>";
+      return escapeHtml(cheat.unlock).replace(new RegExp(label, "i"), button);
     }
 
     function tipsHtml(id) {
@@ -1742,6 +1854,7 @@ footer.sources li { margin: 0 0 8px; color: var(--muted); }
       document.getElementById("search").value = view.queryRaw || "";
       document.getElementById("about-cheats").hidden = !isCheats;
       document.getElementById("about-challenges").hidden = isCheats;
+      renderRewards();
 
       const root = document.getElementById("categories");
       const sections = isCheats ? renderCheatSections(view) : renderChallengeSections(view);
@@ -1814,7 +1927,6 @@ footer.sources li { margin: 0 0 8px; color: var(--muted); }
               '<td data-label="Status"><button type="button" class="switch" role="switch" data-challenge-id="' + escapeHtml(challenge.id) + '" aria-checked="' + on + '" aria-label="Mark ' + escapeHtml(challenge.name) + ' ' + (on ? "not done" : "done") + '">' + (on ? "Done" : "Not done") + "</button></td>" +
               '<td data-label="Challenge" class="challenge-name">' + escapeHtml(challenge.name) + badge + "</td>" +
               '<td data-label="Requirement/Description">' + escapeHtml(challenge.requirement) + "</td>" +
-              '<td data-label="Reward">' + rewardHtml(category) + "</td>" +
               '<td data-label="Source"><a href="https://www.gamesradar.com/games/grand-theft-auto/all-gta-6-challenges/" rel="noopener noreferrer">GamesRadar+</a>' + tipsHtml(challenge.id) + "</td>" +
             "</tr>"
           );
@@ -1823,7 +1935,7 @@ footer.sources li { margin: 0 0 8px; color: var(--muted); }
           '<details class="category" data-category="' + escapeHtml(category.id) + '"' + open + ">" +
             "<summary><span>" + escapeHtml(category.name) + '</span><span class="cat-count">' + doneInCategory + " of " + category.challenges.length + " done</span></summary>" +
             note +
-            '<div class="table-wrap"><table><thead><tr><th>Status</th><th>Challenge</th><th>Requirement/Description</th><th>Reward</th><th>Source</th></tr></thead><tbody>' + body + "</tbody></table></div></details>"
+            '<div class="table-wrap"><table><thead><tr><th>Status</th><th>Challenge</th><th>Requirement/Description</th><th>Source</th></tr></thead><tbody>' + body + "</tbody></table></div></details>"
         );
       });
       return html.join("");
@@ -1878,17 +1990,24 @@ footer.sources li { margin: 0 0 8px; color: var(--muted); }
     });
     document.getElementById("search").addEventListener("keydown", (event) => { if (event.key === "Enter") event.preventDefault(); });
 
-    document.getElementById("categories").addEventListener("click", (event) => {
+    function onJumpClick(event) {
       const jumpCheat = event.target.closest("[data-jump-cheat]");
       if (jumpCheat) {
         jumpToCheat(jumpCheat.getAttribute("data-jump-cheat"));
-        return;
+        return true;
       }
       const jumpChallenges = event.target.closest("[data-jump-challenges]");
       if (jumpChallenges) {
         jumpToChallenges(jumpChallenges.getAttribute("data-jump-challenges"));
-        return;
+        return true;
       }
+      return false;
+    }
+
+    document.getElementById("rewards").addEventListener("click", onJumpClick);
+
+    document.getElementById("categories").addEventListener("click", (event) => {
+      if (onJumpClick(event)) return;
       const cheatBtn = event.target.closest("[data-cheat-id]");
       if (cheatBtn) {
         const id = cheatBtn.getAttribute("data-cheat-id");
@@ -1989,7 +2108,6 @@ footer.sources li { margin: 0 0 8px; color: var(--muted); }
     });
 
     render();
-
   </script>
 </body>
 </html>
